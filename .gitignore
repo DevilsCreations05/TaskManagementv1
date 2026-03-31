@@ -29,3 +29,8 @@ nul
 *.log
 *.tmp
 *.cache
+
+# Large archives
+*.zip
+*.rar
+*.7z
