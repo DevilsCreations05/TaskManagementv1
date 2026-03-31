@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Brain Architecture | WorkTree</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #faf9f6;
+            --black: #1a1a1a;
+            --gray: #5a5a5a;
+            --gray-light: #8a8a8a;
+            --gray-bg: #f3f1ec;
+            --border: 1.5px solid #1a1a1a;
+            --shadow: 3px 3px 0 rgba(26,26,26,0.08);
+            --font: 'Comic Neue', cursive;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--black);
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        /* --- Hero Header --- */
+        .hero {
+            border-bottom: 2px solid var(--black);
+            padding: 60px 40px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(26,26,26,0.03) 1px, transparent 1px),
+                linear-gradient(rgba(26,26,26,0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: var(--border);
+            padding: 4px 14px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gray);
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 i { font-size: 2rem; vertical-align: middle; margin-right: 8px; }
+
+        .hero p {
+            font-size: 1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 700;
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* --- Navigation --- */
+        .doc-nav {
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: 16px 20px;
+            margin-bottom: 40px;
+            background: var(--bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .doc-nav-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gray-light);
+            margin-bottom: 8px;
+        }
+
+        .doc-nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .doc-nav-links a {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: none;
+            border: 1px solid rgba(26,26,26,0.15);
+            padding: 3px 10px;
+            transition: all 0.15s;
+        }
+
+        .doc-nav-links a:hover {
+            background: var(--black);
+            color: var(--bg);
+            border-color: var(--black);
+        }
+
+        /* --- Sections --- */
+        .section {
+            margin-bottom: 48px;
+            scroll-margin-top: 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--black);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+
+        .section-header i {
+            font-size: 1.4rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header .section-num {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--bg);
+            background: var(--black);
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        p { margin-bottom: 14px; font-weight: 700; color: var(--gray); font-size: 0.9rem; }
+        strong { color: var(--black); }
+
+        /* --- Pipeline Diagram --- */
+        .pipeline-diagram {
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: 28px 24px;
+            margin: 20px 0 28px;
+            background: var(--bg);
+            text-align: center;
+        }
+
+        .pipe-node {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid var(--black);
+            padding: 10px 18px;
+            margin: 4px 0;
+            font-weight: 700;
+            font-size: 0.85rem;
+            background: var(--bg);
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            text-align: left;
+        }
+
+        .pipe-node .pipe-num {
+            background: var(--black);
+            color: var(--bg);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .pipe-node .pipe-label { flex: 1; }
+        .pipe-node .pipe-desc {
+            font-size: 0.72rem;
+            color: var(--gray-light);
+            font-weight: 700;
+        }
+
+        .pipe-arrow {
+            display: block;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--gray-light);
+            margin: 2px 0;
+            line-height: 1;
+        }
+
+        .pipe-input, .pipe-output {
+            display: inline-block;
+            border: 1.5px dashed var(--gray-light);
+            padding: 6px 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--gray);
+            margin: 4px 0;
+        }
+
+        /* --- Node Cards --- */
+        .node-card {
+            border: var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .node-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(26,26,26,0.1);
+            background: var(--gray-bg);
+        }
+
+        .node-card-header .nc-num {
+            background: var(--black);
+            color: var(--bg);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .node-card-header h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .node-card-header .nc-tag {
+            margin-left: auto;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+            border: 1px solid rgba(26,26,26,0.15);
+            padding: 2px 8px;
+        }
+
+        .node-card-header .nc-tag.new {
+            color: var(--bg);
+            background: var(--black);
+            border-color: var(--black);
+        }
+
+        .node-card-body {
+            padding: 16px 18px;
+        }
+
+        .node-card-body p { margin-bottom: 10px; }
+
+        .io-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .io-box {
+            flex: 1;
+            border: 1px solid rgba(26,26,26,0.12);
+            padding: 10px 12px;
+        }
+
+        .io-box-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+            margin-bottom: 4px;
+        }
+
+        .io-box code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--black);
+            display: block;
+            line-height: 1.5;
+        }
+
+        /* --- Code Blocks --- */
+        pre {
+            background: var(--gray-bg);
+            border: 1px solid rgba(26,26,26,0.1);
+            padding: 14px 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.78rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 12px 0 16px;
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            background: var(--gray-bg);
+            padding: 1px 5px;
+            font-weight: 700;
+        }
+
+        /* --- Tables --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 18px;
+            font-size: 0.85rem;
+        }
+
+        th {
+            text-align: left;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+            padding: 8px 12px;
+            border-bottom: 2px solid var(--black);
+        }
+
+        td {
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(26,26,26,0.08);
+            font-weight: 700;
+            color: var(--gray);
+            vertical-align: top;
+        }
+
+        td:first-child { color: var(--black); }
+
+        /* --- Intent Grid --- */
+        .intent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .intent-chip {
+            border: 1px solid rgba(26,26,26,0.15);
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .intent-chip .ic-name {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--black);
+            margin-bottom: 2px;
+        }
+
+        .intent-chip .ic-desc {
+            font-size: 0.72rem;
+            color: var(--gray-light);
+        }
+
+        .intent-chip .ic-priority {
+            font-size: 0.65rem;
+            color: var(--gray-light);
+            margin-top: 3px;
+        }
+
+        /* --- Feature Cards --- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+            margin: 14px 0;
+        }
+
+        .feature-card {
+            border: var(--border);
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .feature-card p {
+            font-size: 0.8rem;
+            margin-bottom: 0;
+        }
+
+        /* --- File Tree --- */
+        .file-tree {
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: 16px 20px;
+            margin: 14px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            line-height: 1.8;
+        }
+
+        .file-tree .ft-folder { color: var(--black); }
+        .file-tree .ft-file { color: var(--gray); padding-left: 20px; }
+        .file-tree .ft-file.primary { color: var(--black); }
+        .file-tree .ft-desc {
+            color: var(--gray-light);
+            font-family: var(--font);
+            font-size: 0.72rem;
+        }
+
+        /* --- Context Shape --- */
+        .ctx-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .ctx-group {
+            border: 1px solid rgba(26,26,26,0.12);
+            padding: 12px;
+        }
+
+        .ctx-group-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+            border-bottom: 1px solid rgba(26,26,26,0.08);
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+        }
+
+        .ctx-field {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            padding: 2px 0;
+        }
+
+        .ctx-field span:first-child {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .ctx-field span:last-child {
+            font-weight: 700;
+            color: var(--gray-light);
+            font-size: 0.72rem;
+        }
+
+        /* --- Back link --- */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: underline;
+            margin-bottom: 20px;
+        }
+
+        .back-link:hover { text-decoration: none; }
+
+        /* --- Responsive --- */
+        @media (max-width: 640px) {
+            .hero { padding: 40px 20px 30px; }
+            .hero h1 { font-size: 1.6rem; }
+            .container { padding: 24px 16px 60px; }
+            .io-row { flex-direction: column; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .ctx-grid { grid-template-columns: 1fr; }
+            .doc-nav-links { gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+    <div class="hero-badge"><i class='bx bx-chip'></i> Internal Documentation</div>
+    <h1><i class='bx bx-brain'></i> AI Brain Architecture</h1>
+    <p>Neural-network-inspired node pipeline powering the WorkTree AI Assistant. 7 discrete processing layers, pattern + LLM dual mode, fully offline.</p>
+</div>
+
+<div class="container">
+
+    <a href="TaskStatus.aspx" class="back-link"><i class='bx bx-arrow-back'></i> Back to Dashboard</a>
+
+    <!-- ===== NAV ===== -->
+    <nav class="doc-nav">
+        <div class="doc-nav-title">Quick Navigation</div>
+        <div class="doc-nav-links">
+            <a href="#overview">Overview</a>
+            <a href="#pipeline">Pipeline</a>
+            <a href="#nodes">7 Nodes</a>
+            <a href="#context">Context Object</a>
+            <a href="#intents">Intents</a>
+            <a href="#modes">Pattern vs AI</a>
+            <a href="#files">File Structure</a>
+            <a href="#features">Features</a>
+            <a href="#debug">Debug Mode</a>
+            <a href="#api">API Reference</a>
+        </div>
+    </nav>
+
+    <!-- ===== 1. OVERVIEW ===== -->
+    <div class="section" id="overview">
+        <div class="section-header">
+            <span class="section-num">1</span>
+            <i class='bx bx-info-circle'></i>
+            <h2>Overview</h2>
+        </div>
+        <p>The AI Assistant is a floating chat widget embedded in every page via <strong>MasterPage.Master</strong>. It processes natural language input through a <strong>7-layer node pipeline</strong> inspired by neural network architectures (CNN), where each layer transforms a shared context object before passing it forward.</p>
+        <p>The system supports two classification modes: <strong>Pattern Mode</strong> (offline regex matching, instant) and <strong>AI Mode</strong> (local LLM via Ollama/DeepSeek, context-aware). Both modes flow through the same pipeline.</p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4><i class='bx bx-transfer'></i> Dual Mode</h4>
+                <p>Pattern matching (fast, offline) + LLM classification (smart, contextual). Toggle via the <strong>AI</strong> button in the header.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-microphone'></i> Voice I/O</h4>
+                <p>Push-to-talk, always-listen toggle, and speech output via Web Speech API. Audio visualizer with waveform bars.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-data'></i> 22 Intents</h4>
+                <p>Tasks, projects, employees, credentials, navigation, posts, profile, and conversational handlers. Extensible via <code>register()</code>.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-shield'></i> Fully Offline</h4>
+                <p>Pattern mode needs zero network. AI mode uses a local Ollama instance. No external APIs, no data leaves the machine.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 2. PIPELINE ===== -->
+    <div class="section" id="pipeline">
+        <div class="section-header">
+            <span class="section-num">2</span>
+            <i class='bx bx-git-branch'></i>
+            <h2>Pipeline Architecture</h2>
+        </div>
+        <p>User input flows through 7 sequential nodes. Each node reads and writes to a shared <strong>PipelineContext</strong> object. Any node can <strong>short-circuit</strong> the pipeline (set <code>ctx.shortCircuit = true</code>) to skip remaining nodes &mdash; used for validation prompts, error responses, and early exits.</p>
+
+        <div class="pipeline-diagram">
+            <div class="pipe-input">User Input (text or voice)</div>
+            <span class="pipe-arrow">&darr;</span>
+
+            <div class="pipe-node">
+                <span class="pipe-num">1</span>
+                <span class="pipe-label">PreprocessingNode</span>
+                <span class="pipe-desc">normalize, fillers, typos</span>
+            </div>
+            <span class="pipe-arrow">&darr;</span>
+
+            <div class="pipe-node">
+                <span class="pipe-num">2</span>
+                <span class="pipe-label">ClassificationNode</span>
+                <span class="pipe-desc">pattern match OR LLM call</span>
+            </div>
+            <span class="pipe-arrow">&darr;</span>
+
+            <div class="pipe-node">
+                <span class="pipe-num">3</span>
+                <span class="pipe-label">EntityExtractionNode</span>
+                <span class="pipe-desc">regex groups OR LLM params</span>
+            </div>
+            <span class="pipe-arrow">&darr;</span>
+
+            <div class="pipe-node">
+                <span class="pipe-num">4</span>
+                <span class="pipe-label">ContextResolutionNode</span>
+                <span class="pipe-desc">fill gaps from chat history</span>
+            </div>
+            <span class="pipe-arrow">&darr;</span>
+
+            <div class="pipe-node">
+                <span class="pipe-num">5</span>
+                <span class="pipe-label">ValidationNode</span>
+                <span class="pipe-desc">check required params</span>
+            </div>
+            <span class="pipe-arrow">&darr;</span>
+
+            <div class="pipe-node">
+                <span class="pipe-num">6</span>
+                <span class="pipe-label">ExecutionNode</span>
+                <span class="pipe-desc">call intent handler</span>
+            </div>
+            <span class="pipe-arrow">&darr;</span>
+
+            <div class="pipe-node">
+                <span class="pipe-num">7</span>
+                <span class="pipe-label">ResponseFormattingNode</span>
+                <span class="pipe-desc">merge, normalize response</span>
+            </div>
+            <span class="pipe-arrow">&darr;</span>
+
+            <div class="pipe-output">Response &rarr; Chat Bubble + Voice + SweetAlert</div>
+        </div>
+
+        <p>The pipeline is constructed once in the <strong>UIController constructor</strong> and stored as <code>this._pipeline</code>. Each user message creates a fresh <code>PipelineContext</code> and runs it through all 7 nodes.</p>
+
+        <pre>// Pipeline construction (inside UIController constructor)
+this._pipeline = new Pipeline(false);  // set true for debug mode
+this._pipeline
+    .addNode(createPreprocessingNode())
+    .addNode(createClassificationNode())
+    .addNode(createEntityExtractionNode())
+    .addNode(createContextResolutionNode())
+    .addNode(createValidationNode())
+    .addNode(createExecutionNode())
+    .addNode(createResponseFormattingNode());</pre>
+    </div>
+
+    <!-- ===== 3. NODES ===== -->
+    <div class="section" id="nodes">
+        <div class="section-header">
+            <span class="section-num">3</span>
+            <i class='bx bx-layer'></i>
+            <h2>The 7 Nodes</h2>
+        </div>
+
+        <!-- Node 1 -->
+        <div class="node-card">
+            <div class="node-card-header">
+                <span class="nc-num">1</span>
+                <h3>PreprocessingNode</h3>
+                <span class="nc-tag">refactored</span>
+            </div>
+            <div class="node-card-body">
+                <p>Normalizes raw user input before any matching. Applies 4 transformations in order:</p>
+                <table>
+                    <tr><th>Step</th><th>Transform</th><th>Example</th></tr>
+                    <tr><td><strong>Lowercase + trim</strong></td><td>Normalize casing</td><td>"Show My Tasks!" &rarr; "show my tasks!"</td></tr>
+                    <tr><td><strong>Strip punctuation</strong></td><td>Remove leading/trailing <code>.!?,;:</code></td><td>"show my tasks!" &rarr; "show my tasks"</td></tr>
+                    <tr><td><strong>Remove fillers</strong></td><td>Strip 18 filler prefixes</td><td>"can you show my tasks" &rarr; "show my tasks"</td></tr>
+                    <tr><td><strong>Fix typos</strong></td><td>Dictionary-based correction</td><td>"show my tacks" &rarr; "show my tasks"</td></tr>
+                </table>
+                <p><strong>Filler words stripped:</strong> can you, could you, please, i want to, i need to, i'd like to, i would like to, will you, would you, give me, show me, get me, tell me, let me see, i want, i need, actually, basically, well, so, just, really, like</p>
+                <p><strong>Typo corrections:</strong> tacks&rarr;tasks, taks&rarr;tasks, employes&rarr;employees, progect&rarr;project, proejct&rarr;project, credentails&rarr;credentials, setings&rarr;settings, dashbaord&rarr;dashboard, asign&rarr;assign</p>
+
+                <div class="io-row">
+                    <div class="io-box">
+                        <div class="io-box-label">Reads</div>
+                        <code>ctx.rawInput</code>
+                    </div>
+                    <div class="io-box">
+                        <div class="io-box-label">Sets</div>
+                        <code>ctx.normalizedInput</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Node 2 -->
+        <div class="node-card">
+            <div class="node-card-header">
+                <span class="nc-num">2</span>
+                <h3>ClassificationNode</h3>
+                <span class="nc-tag">refactored</span>
+            </div>
+            <div class="node-card-body">
+                <p>The brain of the pipeline. Determines which intent matches the user's input using one of two strategies:</p>
+
+                <p><strong>Pattern Mode:</strong></p>
+                <ol style="margin: 0 0 12px 20px; font-weight: 700; font-size: 0.85rem; color: var(--gray);">
+                    <li>Test normalized input against all regex patterns, sorted by priority (highest first)</li>
+                    <li>If match found &rarr; set <code>ctx.intent</code>, <code>ctx.intentName</code>, <code>ctx.match</code></li>
+                    <li>If no match &rarr; fuzzy keyword suggestions (up to 4) &rarr; <code>shortCircuit</code></li>
+                    <li>If no suggestions &rarr; "I didn't understand that" &rarr; <code>shortCircuit</code></li>
+                </ol>
+
+                <p><strong>AI Mode:</strong></p>
+                <ol style="margin: 0 0 12px 20px; font-weight: 700; font-size: 0.85rem; color: var(--gray);">
+                    <li><strong>Fast path:</strong> If pattern matches with priority &ge;5, use it directly (skip LLM for speed)</li>
+                    <li>Otherwise, call <code>AssistantAIChat</code> WebMethod with message + chat history</li>
+                    <li>LLM returns <code>{ action, params, message }</code></li>
+                    <li>Map LLM action to registered intent via <code>INTENT_FOR_ACTION</code> lookup</li>
+                    <li>If action is <code>CHAT</code> &rarr; set response directly &rarr; <code>shortCircuit</code></li>
+                    <li>If Ollama unreachable &rarr; auto-switch to pattern mode with warning</li>
+                </ol>
+
+                <div class="io-row">
+                    <div class="io-box">
+                        <div class="io-box-label">Reads</div>
+                        <code>ctx.normalizedInput</code>
+                        <code>ctx.mode</code>
+                        <code>ctx.chatHistory</code>
+                    </div>
+                    <div class="io-box">
+                        <div class="io-box-label">Sets</div>
+                        <code>ctx.intent</code>
+                        <code>ctx.intentName</code>
+                        <code>ctx.match (pattern)</code>
+                        <code>ctx.llmResponse (AI)</code>
+                        <code>ctx.llmAction (AI)</code>
+                        <code>ctx.llmMessage (AI)</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Node 3 -->
+        <div class="node-card">
+            <div class="node-card-header">
+                <span class="nc-num">3</span>
+                <h3>EntityExtractionNode</h3>
+                <span class="nc-tag">refactored</span>
+            </div>
+            <div class="node-card-body">
+                <p>Extracts structured parameters from the classification result.</p>
+                <p><strong>Pattern mode:</strong> Calls the intent's <code>extractParams(match, normalizedInput)</code> function to pull named values from regex capture groups (e.g., project name from <code>(.+)</code>).</p>
+                <p><strong>AI mode:</strong> Copies LLM params and normalizes field names to match what intent handlers expect:</p>
+                <table>
+                    <tr><th>Action</th><th>Normalization</th></tr>
+                    <tr><td><strong>PROJECT_INFO, PROJECT_TEAM, PROJECT_CONFIG, FULL_DETAILS</strong></td><td><code>params.projectName</code> &larr; name | project</td></tr>
+                    <tr><td><strong>SEARCH_EMPLOYEE</strong></td><td><code>params.name</code> &larr; employeeName | employee</td></tr>
+                    <tr><td><strong>NAVIGATE</strong></td><td><code>params.target</code> &larr; page | target (lowercased)</td></tr>
+                </table>
+
+                <div class="io-row">
+                    <div class="io-box">
+                        <div class="io-box-label">Reads</div>
+                        <code>ctx.intent.extractParams</code>
+                        <code>ctx.match | ctx.llmResponse</code>
+                    </div>
+                    <div class="io-box">
+                        <div class="io-box-label">Sets</div>
+                        <code>ctx.params</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Node 4 -->
+        <div class="node-card">
+            <div class="node-card-header">
+                <span class="nc-num">4</span>
+                <h3>ContextResolutionNode</h3>
+                <span class="nc-tag new">new</span>
+            </div>
+            <div class="node-card-body">
+                <p>Enables follow-up conversations by resolving missing parameters from chat history. If the user asks "project info Almal" and then says "and the team?", this node fills in <code>projectName = "Almal"</code> from the previous response.</p>
+                <p><strong>How it works:</strong> Scans assistant messages in <code>chatHistory</code> (most recent first) using regex patterns to find previously mentioned project names or employee names inside <code>&lt;strong&gt;</code> tags.</p>
+                <p><strong>Rules:</strong> Only fills blank params. Never overwrites explicitly provided values. Only activates for intents that take project/employee params.</p>
+
+                <div class="io-row">
+                    <div class="io-box">
+                        <div class="io-box-label">Reads</div>
+                        <code>ctx.params (checks blanks)</code>
+                        <code>ctx.chatHistory</code>
+                        <code>ctx.intentName</code>
+                    </div>
+                    <div class="io-box">
+                        <div class="io-box-label">Sets</div>
+                        <code>ctx.params.projectName</code>
+                        <code>ctx.params.name</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Node 5 -->
+        <div class="node-card">
+            <div class="node-card-header">
+                <span class="nc-num">5</span>
+                <h3>ValidationNode</h3>
+                <span class="nc-tag new">new</span>
+            </div>
+            <div class="node-card-body">
+                <p>Checks that required parameters are present before executing the intent. If a param is missing (even after context resolution), the pipeline <strong>short-circuits</strong> with a clarification prompt instead of hitting the server.</p>
+
+                <table>
+                    <tr><th>Intent</th><th>Required</th><th>Prompt</th></tr>
+                    <tr><td><strong>QUERY_PROJECT_INFO</strong></td><td>projectName</td><td>"Which project would you like info on?"</td></tr>
+                    <tr><td><strong>QUERY_PROJECT_TEAM</strong></td><td>projectName</td><td>"Which project's team do you want to see?"</td></tr>
+                    <tr><td><strong>QUERY_CREDENTIALS</strong></td><td>projectName</td><td>"Which project's credentials do you need?"</td></tr>
+                    <tr><td><strong>QUERY_FULL_DETAILS</strong></td><td>projectName</td><td>"Which project would you like full details for?"</td></tr>
+                    <tr><td><strong>NAVIGATE</strong></td><td>target</td><td>"Where would you like to go?"</td></tr>
+                </table>
+                <p><em>Note: QUERY_EMPLOYEE is intentionally excluded &mdash; an empty name returns all employees, which is valid.</em></p>
+            </div>
+        </div>
+
+        <!-- Node 6 -->
+        <div class="node-card">
+            <div class="node-card-header">
+                <span class="nc-num">6</span>
+                <h3>ExecutionNode</h3>
+                <span class="nc-tag">refactored</span>
+            </div>
+            <div class="node-card-body">
+                <p>Calls the intent's <code>handler(params, userContext)</code> function. Handlers may be synchronous (return an object) or asynchronous (return a Promise). Both are normalized to Promise.</p>
+                <p>Handlers typically call <code>ApiClient.call()</code> to fetch data from the server, then build a response with a SweetAlert popup action.</p>
+                <p><strong>Error handling:</strong> Catches both sync throws and async rejections. On error, sets a generic error response and short-circuits.</p>
+
+                <div class="io-row">
+                    <div class="io-box">
+                        <div class="io-box-label">Reads</div>
+                        <code>ctx.intent.handler</code>
+                        <code>ctx.params</code>
+                        <code>ctx.userContext</code>
+                    </div>
+                    <div class="io-box">
+                        <div class="io-box-label">Sets</div>
+                        <code>ctx.response</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Node 7 -->
+        <div class="node-card">
+            <div class="node-card-header">
+                <span class="nc-num">7</span>
+                <h3>ResponseFormattingNode</h3>
+                <span class="nc-tag">refactored</span>
+            </div>
+            <div class="node-card-body">
+                <p>Final stage. Merges the LLM's friendly message with the handler's response (AI mode only), and ensures all three response fields (<code>text</code>, <code>html</code>, <code>speak</code>) are populated.</p>
+                <p><strong>AI mode merging:</strong></p>
+                <ul style="margin: 0 0 12px 20px; font-weight: 700; font-size: 0.85rem; color: var(--gray);">
+                    <li>If response has an <code>action</code> (SweetAlert popup) &rarr; LLM message becomes the chat bubble text</li>
+                    <li>Otherwise &rarr; LLM message is prepended before the handler's HTML</li>
+                </ul>
+                <p><strong>Fallback normalization:</strong> If only <code>html</code> exists, <code>text</code> is auto-generated by stripping HTML tags. If only <code>text</code> exists, <code>html</code> copies it.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 4. CONTEXT ===== -->
+    <div class="section" id="context">
+        <div class="section-header">
+            <span class="section-num">4</span>
+            <i class='bx bx-data'></i>
+            <h2>PipelineContext Object</h2>
+        </div>
+        <p>A fresh context object is created for each user message. It flows through all 7 nodes, accumulating data at each stage. After the pipeline resolves, the UI layer reads <code>ctx.response</code> to render the result.</p>
+
+        <div class="ctx-grid">
+            <div class="ctx-group">
+                <div class="ctx-group-label">Input</div>
+                <div class="ctx-field"><span>rawInput</span><span>string</span></div>
+                <div class="ctx-field"><span>normalizedInput</span><span>string</span></div>
+            </div>
+            <div class="ctx-group">
+                <div class="ctx-group-label">Classification</div>
+                <div class="ctx-field"><span>mode</span><span>'pattern' | 'ai'</span></div>
+                <div class="ctx-field"><span>intent</span><span>object | null</span></div>
+                <div class="ctx-field"><span>intentName</span><span>string</span></div>
+                <div class="ctx-field"><span>match</span><span>RegExpMatch | null</span></div>
+            </div>
+            <div class="ctx-group">
+                <div class="ctx-group-label">LLM (AI mode)</div>
+                <div class="ctx-field"><span>llmResponse</span><span>object | null</span></div>
+                <div class="ctx-field"><span>llmAction</span><span>string</span></div>
+                <div class="ctx-field"><span>llmMessage</span><span>string</span></div>
+            </div>
+            <div class="ctx-group">
+                <div class="ctx-group-label">Parameters</div>
+                <div class="ctx-field"><span>params</span><span>object</span></div>
+            </div>
+            <div class="ctx-group">
+                <div class="ctx-group-label">Session</div>
+                <div class="ctx-field"><span>chatHistory</span><span>array (last 6)</span></div>
+                <div class="ctx-field"><span>userContext</span><span>{ id, name, role }</span></div>
+            </div>
+            <div class="ctx-group">
+                <div class="ctx-group-label">Control</div>
+                <div class="ctx-field"><span>response</span><span>{ text, html, speak, action }</span></div>
+                <div class="ctx-field"><span>shortCircuit</span><span>boolean</span></div>
+                <div class="ctx-field"><span>error</span><span>Error | null</span></div>
+                <div class="ctx-field"><span>debug</span><span>array</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 5. INTENTS ===== -->
+    <div class="section" id="intents">
+        <div class="section-header">
+            <span class="section-num">5</span>
+            <i class='bx bx-list-check'></i>
+            <h2>Registered Intents (22)</h2>
+        </div>
+        <p>Intents are defined in <code>AIAssistantIntents.js</code> via <code>registry.register(name, config)</code>. Each intent has: <strong>patterns</strong> (regex array), <strong>handler</strong> (function), optional <strong>extractParams</strong>, <strong>priority</strong> (higher = checked first), <strong>keywords</strong> (for fuzzy suggestions), and <strong>hint</strong> (example phrase).</p>
+
+        <div class="intent-grid">
+            <div class="intent-chip">
+                <div class="ic-name">HELP</div>
+                <div class="ic-desc">"help", "what can you do"</div>
+                <div class="ic-priority">Priority: 10</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">QUERY_FULL_DETAILS</div>
+                <div class="ic-desc">"full details [project]"</div>
+                <div class="ic-priority">Priority: 8</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">QUERY_CREDENTIALS</div>
+                <div class="ic-desc">"svn credentials for [project]"</div>
+                <div class="ic-priority">Priority: 7</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">ADD_CONFIG</div>
+                <div class="ic-desc">"add config" (admin only)</div>
+                <div class="ic-priority">Priority: 7</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">QUERY_MY_TASKS</div>
+                <div class="ic-desc">"show my tasks", "pending tasks"</div>
+                <div class="ic-priority">Priority: 6</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">CREATE_POST</div>
+                <div class="ic-desc">"create a post"</div>
+                <div class="ic-priority">Priority: 6</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">CREATE_TASK</div>
+                <div class="ic-desc">"create a task"</div>
+                <div class="ic-priority">Priority: 6</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">NAVIGATE</div>
+                <div class="ic-desc">"open [page]", "go to settings"</div>
+                <div class="ic-priority">Priority: 5</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">QUERY_PROJECT_INFO</div>
+                <div class="ic-desc">"project info [name]"</div>
+                <div class="ic-priority">Priority: 5</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">QUERY_MY_PROFILE</div>
+                <div class="ic-desc">"my profile", "my points"</div>
+                <div class="ic-priority">Priority: 5</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">QUERY_TASK_STATS</div>
+                <div class="ic-desc">"task summary", "how many tasks"</div>
+                <div class="ic-priority">Priority: 4</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">QUERY_PROJECT_TEAM</div>
+                <div class="ic-desc">"team for [project]"</div>
+                <div class="ic-priority">Priority: 4</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">WHO_ARE_YOU</div>
+                <div class="ic-desc">"who are you", "are you a bot"</div>
+                <div class="ic-priority">Priority: 3</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">DATE_TIME</div>
+                <div class="ic-desc">"what time is it", "today's date"</div>
+                <div class="ic-priority">Priority: 3</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">CLEAR</div>
+                <div class="ic-desc">"clear", "reset", "new chat"</div>
+                <div class="ic-priority">Priority: 3</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">QUERY_EMPLOYEE</div>
+                <div class="ic-desc">"find [name]", "who is [name]"</div>
+                <div class="ic-priority">Priority: 2</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">GREETING</div>
+                <div class="ic-desc">"hi", "hello", "good morning"</div>
+                <div class="ic-priority">Priority: 1</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">AFFIRMATION</div>
+                <div class="ic-desc">"yes", "sure", "ok"</div>
+                <div class="ic-priority">Priority: 1</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">NEGATION</div>
+                <div class="ic-desc">"no", "cancel", "never mind"</div>
+                <div class="ic-priority">Priority: 1</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">THANKS</div>
+                <div class="ic-desc">"thanks", "bye", "cheers"</div>
+                <div class="ic-priority">Priority: 1</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">VAGUE_QUERY</div>
+                <div class="ic-desc">"show me stuff", "i need info"</div>
+                <div class="ic-priority">Priority: 0</div>
+            </div>
+            <div class="intent-chip">
+                <div class="ic-name">FOLLOW_UP</div>
+                <div class="ic-desc">"and the team?", "what about..."</div>
+                <div class="ic-priority">Priority: 0</div>
+            </div>
+        </div>
+
+        <p><strong>Adding a new intent</strong> requires only a single <code>register()</code> call in <code>AIAssistantIntents.js</code>:</p>
+        <pre>registry.register('MY_INTENT', {
+    patterns: [ /regex/i ],
+    extractParams: function (match, input) { return { key: match[1] }; },
+    handler: function (params, ctx) {
+        return { text: 'Response', html: '&lt;b&gt;Response&lt;/b&gt;', speak: 'Response' };
+    },
+    priority: 5,
+    keywords: ['keyword1', 'keyword2'],
+    hint: 'example phrase [param]'
+});</pre>
+    </div>
+
+    <!-- ===== 6. MODES ===== -->
+    <div class="section" id="modes">
+        <div class="section-header">
+            <span class="section-num">6</span>
+            <i class='bx bx-toggle-left'></i>
+            <h2>Pattern Mode vs AI Mode</h2>
+        </div>
+
+        <table>
+            <tr><th></th><th>Pattern Mode (Default)</th><th>AI Mode</th></tr>
+            <tr>
+                <td><strong>Speed</strong></td>
+                <td>Instant (&lt;1ms)</td>
+                <td>2-60s (depends on model)</td>
+            </tr>
+            <tr>
+                <td><strong>Classification</strong></td>
+                <td>Regex pattern matching</td>
+                <td>LLM intent classification</td>
+            </tr>
+            <tr>
+                <td><strong>Follow-ups</strong></td>
+                <td>ContextResolutionNode (chat history)</td>
+                <td>Full LLM context window</td>
+            </tr>
+            <tr>
+                <td><strong>Typos</strong></td>
+                <td>Dictionary-based (PreprocessingNode)</td>
+                <td>LLM understands typos natively</td>
+            </tr>
+            <tr>
+                <td><strong>General chat</strong></td>
+                <td>"I didn't understand that"</td>
+                <td>Free-form conversation (jokes, advice)</td>
+            </tr>
+            <tr>
+                <td><strong>Network</strong></td>
+                <td>Only for data fetch (WebMethods)</td>
+                <td>Ollama at localhost:11434</td>
+            </tr>
+            <tr>
+                <td><strong>Fallback</strong></td>
+                <td>Fuzzy keyword suggestions</td>
+                <td>Auto-switches to pattern mode</td>
+            </tr>
+            <tr>
+                <td><strong>Fast path</strong></td>
+                <td>N/A</td>
+                <td>Priority &ge;5 patterns skip LLM</td>
+            </tr>
+        </table>
+
+        <p>The toggle button (<code>#aiModeToggle</code>) persists state in <code>sessionStorage</code> so the mode survives page navigation. The LLM server proxy runs through <code>AIAssistantService.aspx/AssistantAIChat</code> (C# server-side) to avoid CORS.</p>
+
+        <p><strong>LLM Stack:</strong> Ollama &rarr; DeepSeek-R1 1.5B &rarr; JSON output &rarr; C# proxy &rarr; JS pipeline</p>
+    </div>
+
+    <!-- ===== 7. FILES ===== -->
+    <div class="section" id="files">
+        <div class="section-header">
+            <span class="section-num">7</span>
+            <i class='bx bx-folder-open'></i>
+            <h2>File Structure</h2>
+        </div>
+
+        <div class="file-tree">
+            <div class="ft-folder">WorkTree/</div>
+            <div class="ft-file primary">Scripts/AIAssistant.js <span class="ft-desc">&mdash; Core engine: Pipeline, 7 Nodes, IntentRegistry, ApiClient, SpeechManager, UIController</span></div>
+            <div class="ft-file primary">Scripts/AIAssistantIntents.js <span class="ft-desc">&mdash; 22 intent definitions (patterns, handlers, keywords)</span></div>
+            <div class="ft-file primary">Pages/AIAssistantService.aspx.cs <span class="ft-desc">&mdash; WebMethods: tasks, projects, employees, LLM proxy</span></div>
+            <div class="ft-file">Styles/AIAssistantStyles.css <span class="ft-desc">&mdash; Widget UI: panel, messages, input, voice, toggle</span></div>
+            <div class="ft-file">MasterPages/MasterPage.Master <span class="ft-desc">&mdash; Widget HTML + initialization script</span></div>
+            <div class="ft-file">Pages/AIBrainDocs.html <span class="ft-desc">&mdash; This documentation page</span></div>
+        </div>
+
+        <p><strong>Module structure inside AIAssistant.js:</strong></p>
+        <pre>IIFE (function(window) { ... })(window)
+  |
+  +-- IntentRegistry         (register, match, suggest, process, _normalize)
+  +-- Node                   (base: name, process, _debug)
+  +-- Pipeline               (addNode, process, getDebugLog)
+  +-- createPreprocessingNode
+  +-- createClassificationNode
+  +-- createEntityExtractionNode
+  +-- createContextResolutionNode
+  +-- createValidationNode
+  +-- createExecutionNode
+  +-- createResponseFormattingNode
+  +-- ApiClient              (call: jQuery AJAX wrapper)
+  +-- SpeechManager          (Web Speech API + audio visualizer)
+  +-- UIController           (DOM, events, pipeline orchestration)
+  +-- window.AIAssistant     (export all constructors)</pre>
+    </div>
+
+    <!-- ===== 8. FEATURES ===== -->
+    <div class="section" id="features">
+        <div class="section-header">
+            <span class="section-num">8</span>
+            <i class='bx bx-star'></i>
+            <h2>Features & Capabilities</h2>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4><i class='bx bx-brain'></i> Node Pipeline</h4>
+                <p>7-layer processing inspired by CNN architecture. Each node is isolated, testable, and independently swappable.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-text'></i> Typo Correction</h4>
+                <p>Dictionary-based correction in PreprocessingNode. "show my tacks" &rarr; "show my tasks" without LLM.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-conversation'></i> Context Resolution</h4>
+                <p>Follow-up support in both modes. "project info Almal" then "and the team?" resolves from chat history.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-check-shield'></i> Param Validation</h4>
+                <p>"project info" (no name) &rarr; "Which project?" instead of hitting the server with empty params.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-bolt'></i> AI Fast Path</h4>
+                <p>High-confidence pattern matches (priority &ge;5) skip the LLM in AI mode for instant response.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-shield-alt'></i> Graceful Fallback</h4>
+                <p>If Ollama is unreachable, auto-switches to pattern mode with warning. No dead UI states.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-history'></i> Chat History</h4>
+                <p>Last 6 messages (3 exchanges) tracked for LLM context. Persisted in sessionStorage across pages.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-error-circle'></i> Error Isolation</h4>
+                <p>Each pipeline node has independent try/catch. One node's failure never crashes the whole pipeline.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-microphone'></i> Voice I/O</h4>
+                <p>Push-to-talk (mousedown/up), always-listen toggle, SpeechSynthesis output with female voice selection.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-palette'></i> SweetAlert Popups</h4>
+                <p>Data-heavy responses (tasks, profiles, credentials) render in paper-sketch-themed SweetAlert2 popups.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-keyboard'></i> Keyboard Shortcut</h4>
+                <p><code>Ctrl+/</code> toggles the assistant panel from any page. Input auto-focuses on open.</p>
+            </div>
+            <div class="feature-card">
+                <h4><i class='bx bx-extension'></i> Extensible</h4>
+                <p>Add new intents with a single <code>register()</code> call. Add new pipeline nodes with <code>addNode()</code>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 9. DEBUG ===== -->
+    <div class="section" id="debug">
+        <div class="section-header">
+            <span class="section-num">9</span>
+            <i class='bx bx-bug'></i>
+            <h2>Debug Mode</h2>
+        </div>
+        <p>Debug mode logs what each pipeline node did for every user message. Enable it via the browser console:</p>
+
+        <pre>// Enable debug mode
+window.aiAssistant._pipeline.debugMode = true;
+
+// Now type a message in the assistant. Console output:
+=== Pipeline Debug ===
+[Preprocessing] "can you show my tasks" -> "show my tasks" (1ms)
+[Classification] Pattern: QUERY_MY_TASKS (0ms)
+[EntityExtraction] Pattern params: {} (0ms)
+[ContextResolution] Skip - no intent or history (0ms)
+[Validation] No rules for QUERY_MY_TASKS (0ms)
+[Execution] Handler OK: QUERY_MY_TASKS (342ms)
+[ResponseFormatting] OK (0ms)
+=== End Pipeline ===
+
+// Disable debug mode
+window.aiAssistant._pipeline.debugMode = false;</pre>
+
+        <p><strong>Each debug entry includes:</strong> node name, action description, and elapsed milliseconds. Useful for identifying slow nodes (typically Execution when waiting for server) or diagnosing classification misses.</p>
+    </div>
+
+    <!-- ===== 10. API ===== -->
+    <div class="section" id="api">
+        <div class="section-header">
+            <span class="section-num">10</span>
+            <i class='bx bx-code-alt'></i>
+            <h2>API Reference</h2>
+        </div>
+
+        <p><strong>Server WebMethods</strong> (in <code>AIAssistantService.aspx.cs</code>):</p>
+        <table>
+            <tr><th>Method</th><th>Params</th><th>Returns</th></tr>
+            <tr><td><strong>AssistantGetMyTasks</strong></td><td>&mdash;</td><td>{ success, tasks[] }</td></tr>
+            <tr><td><strong>AssistantGetTaskStats</strong></td><td>&mdash;</td><td>{ success, stats[], total }</td></tr>
+            <tr><td><strong>AssistantGetProjectInfo</strong></td><td>projectName</td><td>{ success, project }</td></tr>
+            <tr><td><strong>AssistantGetProjectTeam</strong></td><td>projectName</td><td>{ success, members[] }</td></tr>
+            <tr><td><strong>AssistantGetProjectConfig</strong></td><td>projectName, configType</td><td>{ success, configs[] }</td></tr>
+            <tr><td><strong>AssistantGetProjectFullDetails</strong></td><td>projectName</td><td>{ success, project, team[], configs[] }</td></tr>
+            <tr><td><strong>AssistantSearchEmployee</strong></td><td>name</td><td>{ success, employees[] }</td></tr>
+            <tr><td><strong>AssistantGetMyProfile</strong></td><td>&mdash;</td><td>{ success, profile }</td></tr>
+            <tr><td><strong>AssistantSaveProjectConfig</strong></td><td>projectName, configType, configKey, configValue, isSensitive, notes</td><td>{ success }</td></tr>
+            <tr><td><strong>AssistantAIChat</strong></td><td>message, history[]</td><td>{ success, action, params, message, fallback }</td></tr>
+        </table>
+
+        <p><strong>JavaScript API</strong> (on <code>window.AIAssistant</code>):</p>
+        <table>
+            <tr><th>Export</th><th>Type</th><th>Description</th></tr>
+            <tr><td><strong>IntentRegistry</strong></td><td>Constructor</td><td>Pattern matching engine with register, match, suggest</td></tr>
+            <tr><td><strong>Pipeline</strong></td><td>Constructor</td><td>Sequential node processor with addNode, process, getDebugLog</td></tr>
+            <tr><td><strong>Node</strong></td><td>Constructor</td><td>Base processing unit with name, process, _debug</td></tr>
+            <tr><td><strong>ApiClient</strong></td><td>Object</td><td>jQuery AJAX wrapper: call(methodName, data) &rarr; Promise</td></tr>
+            <tr><td><strong>SpeechManager</strong></td><td>Constructor</td><td>Web Speech API: recognition, synthesis, audio visualizer</td></tr>
+            <tr><td><strong>UIController</strong></td><td>Constructor</td><td>DOM management, events, pipeline orchestration</td></tr>
+        </table>
+
+        <p><strong>Global instance:</strong> <code>window.aiAssistant</code> (UIController instance, created in MasterPage)</p>
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <div style="border-top: 2px solid var(--black); padding-top: 20px; margin-top: 40px; text-align: center;">
+        <p style="font-size: 0.78rem; color: var(--gray-light); margin: 0;">
+            WorkTree AI Brain Architecture Documentation<br>
+            Built with the Paper Sketch theme &bull; Last updated: February 2026
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

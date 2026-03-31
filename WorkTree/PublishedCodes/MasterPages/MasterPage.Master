@@ -1,0 +1,2102 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPage.master.cs" Inherits="WorkTree.MasterPages.MasterPage" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </asp:ContentPlaceHolder>
+    <!-- Fonts (CDN) -->
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Icon Libraries (Local) -->
+    <link href='../Libs/boxicons/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../Libs/fontawesome/css/all.min.css">
+    <link href="../Libs/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- CSS Libraries (Local) -->
+    <link rel="stylesheet" href="../Styles/bootstrap.min.css">
+    <link rel="stylesheet" href="../Styles/sweetalert2.min.css">
+    <!-- JS Libraries (Local) -->
+    <script src="../Scripts/jquery-3.6.4.min.js"></script>
+    <script src="../Scripts/sweetalert2.min.js"></script>
+    <script src="../Scripts/gsap.min.js"></script>
+    <script src="../Scripts/bootstrap.min.js"></script>
+
+      <link rel="stylesheet" href="../Styles/Loader.css" />
+    <script src="../Scripts/Loader.js"></script>
+
+    <!-- Chat System (Simple Version - No SignalR) -->
+    <script src="../Scripts/ChatSystemSimple.js"></script>
+
+    <link href="../Styles/Styles.css" rel="stylesheet" />
+    <link href="../Styles/ChatStyles.css" rel="stylesheet" />
+    <link href="../Styles/AIAssistantStyles.css" rel="stylesheet" />
+    <style>
+        /* ============================================
+           PAPER SKETCH THEME - V2
+           ============================================ */
+
+        /* Canvases */
+        #particleCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 99999;
+        }
+
+        #bgCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Default cursor */
+        * { cursor: default; }
+
+        a, button, [role="button"], .nav-link, .action-button,
+        .user-info, .logout-link, .search-result-item,
+        .mobile-menu-btn, label, select,
+        .chat-toggle, .chat-action-btn, .send-btn, .back-btn,
+        .new-chat-btn, .scroll-to-bottom-btn,
+        .ai-assistant-toggle, .ai-mic-btn, .ai-listen-btn,
+        .ai-speak-btn, .ai-assistant-close, .ai-card-link,
+        .ai-mode-toggle {
+            cursor: pointer !important;
+        }
+
+        input[type="text"], input[type="search"], input[type="email"],
+        input[type="password"], textarea, input[type="number"],
+        .ai-assistant-input {
+            cursor: text !important;
+        }
+
+        /* ============ NAVIGATION ============ */
+        .modern-nav {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            background: rgba(250, 249, 246, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            z-index: 1000;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .modern-nav.scrolled {
+            border-bottom-color: rgba(26, 26, 26, 0.06);
+            background: rgba(250, 249, 246, 0.96);
+            box-shadow: 0 1px 24px rgba(26, 26, 26, 0.04);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .nav-brand a {
+            color: #1a1a1a;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            font-family: 'Comic Neue', cursive;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-brand a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%;
+            height: 2px;
+            background: #1a1a1a;
+            transform: scaleX(0.3);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-brand a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Nav menu */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item > .nav-link {
+            color: #444;
+            text-decoration: none;
+            padding: 8px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            background: transparent;
+            border: none;
+            transition: color 0.25s ease;
+        }
+
+        .nav-item > .nav-link:hover {
+            color: #1a1a1a;
+        }
+
+        /* Animated underline - draws from left on hover */
+        .nav-item > .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 18px;
+            right: 18px;
+            height: 1.5px;
+            background: #1a1a1a;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-item > .nav-link:hover::after,
+        .nav-item.active > .nav-link::after {
+            transform: scaleX(1);
+        }
+
+        .nav-item.active > .nav-link {
+            color: #1a1a1a;
+        }
+
+        .nav-item > .nav-link i:first-child {
+            font-size: 0.95rem;
+            color: inherit;
+            transition: color 0.25s ease;
+        }
+
+        .nav-item > .nav-link .chevron {
+            font-size: 0.5rem;
+            opacity: 0.35;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+            margin-left: -2px;
+        }
+
+        .nav-item.active > .nav-link .chevron {
+            transform: rotate(180deg);
+            opacity: 0.7;
+        }
+
+        /* Mega Dropdown - GSAP animated */
+        .nav-dropdown {
+            position: fixed;
+            left: 0;
+            top: 60px;
+            width: 100%;
+            background: #faf9f6;
+            border-bottom: 1.5px solid rgba(26, 26, 26, 0.06);
+            box-shadow: 0 16px 48px rgba(26, 26, 26, 0.05);
+            padding: 0;
+            z-index: 999;
+            overflow: hidden;
+            visibility: hidden;
+            opacity: 0;
+            height: 0;
+        }
+
+        .nav-dropdown.show {
+            visibility: visible;
+        }
+
+        .nav-dropdown-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 28px 32px;
+        }
+
+        .nav-dropdown-header {
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            color: #aaa;
+            padding-bottom: 16px;
+            letter-spacing: 3px;
+        }
+
+        .nav-dropdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 8px;
+        }
+
+        .nav-dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            color: #444;
+            text-decoration: none;
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            font-size: 0.82rem;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            border-bottom: none;
+        }
+
+        .nav-dropdown-link:hover {
+            background: #1a1a1a;
+            color: #faf9f6;
+            padding: 10px 14px;
+            border-color: #1a1a1a;
+        }
+
+        .nav-dropdown-link i {
+            font-size: 1.05rem;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .nav-dropdown-link span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Action Buttons */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .action-button {
+            background: transparent;
+            border: none;
+            color: #1a1a1a;
+            padding: 8px 10px;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.5;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .action-button:hover {
+            opacity: 1;
+            transform: scale(1.08);
+        }
+
+        .search-shortcut {
+            font-size: 0.62rem;
+            font-family: 'Courier New', monospace;
+            padding: 3px 8px;
+            color: #aaa;
+            border: 1px solid #ddd;
+            pointer-events: none;
+            margin-right: 4px;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hide mobile-only elements on desktop */
+        .mobile-drawer-header,
+        .mobile-drawer-section {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: #1a1a1a;
+            font-size: 1.4rem;
+            padding: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .mobile-menu-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* ============ MOBILE NAV BACKDROP ============ */
+        .mobile-nav-backdrop {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(26, 26, 26, 0.35);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            z-index: 10000;
+            display: none;
+            opacity: 0;
+        }
+
+        .mobile-nav-backdrop.show {
+            display: block;
+        }
+
+        /* ============ MOBILE NAV - SLIDE DRAWER ============ */
+        @media (max-width: 1024px) {
+            .nav-container { padding: 0 16px; }
+            .nav-brand a { font-size: 0.95rem; letter-spacing: 2px; }
+
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                order: -1;
+            }
+
+            /* Show mobile-only elements */
+            .mobile-drawer-header,
+            .mobile-drawer-section {
+                display: flex;
+            }
+
+            .mobile-drawer-section {
+                display: block;
+            }
+
+            /* Drawer container */
+            .nav-menu {
+                position: fixed;
+                top: 0; left: 0;
+                width: 300px;
+                max-width: 85vw;
+                height: 100vh;
+                background: #faf9f6;
+                border-right: 2px solid #1a1a1a;
+                box-shadow: 6px 0 24px rgba(26, 26, 26, 0.12);
+                flex-direction: column;
+                padding: 0;
+                overflow-y: auto;
+                overflow-x: hidden;
+                gap: 0;
+                align-items: stretch;
+                display: none;
+                z-index: 10001;
+            }
+
+            .nav-menu.active { display: flex; }
+
+            /* Scrollbar */
+            .nav-menu::-webkit-scrollbar { width: 4px; }
+            .nav-menu::-webkit-scrollbar-track { background: transparent; }
+            .nav-menu::-webkit-scrollbar-thumb { background: rgba(26,26,26,0.15); }
+
+            /* Drawer header */
+            .mobile-drawer-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 18px 20px;
+                border-bottom: 1.5px solid #1a1a1a;
+                flex-shrink: 0;
+                background: #faf9f6;
+            }
+
+            .mobile-drawer-header .drawer-brand {
+                font-family: 'Comic Neue', cursive;
+                font-weight: 700;
+                font-size: 1rem;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: #1a1a1a;
+                text-decoration: none;
+                border-bottom: none;
+            }
+
+            .mobile-drawer-header .drawer-brand:hover {
+                background: none;
+                padding: 0;
+            }
+
+            .mobile-drawer-close {
+                background: none;
+                border: 1.5px solid #1a1a1a;
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1rem;
+                color: #1a1a1a;
+                transition: all 0.15s ease;
+                flex-shrink: 0;
+            }
+
+            .mobile-drawer-close:hover {
+                background: #1a1a1a;
+                color: #faf9f6;
+            }
+
+            /* Section label */
+            .mobile-drawer-section {
+                display: block;
+                padding: 16px 20px 8px;
+                font-family: 'Comic Neue', cursive;
+                font-weight: 700;
+                font-size: 0.6rem;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: #aaa;
+            }
+
+            /* Nav items in drawer */
+            .nav-item {
+                width: 100%;
+                border-bottom: none;
+            }
+
+            .nav-item > .nav-link {
+                width: 100%;
+                justify-content: flex-start;
+                padding: 14px 20px;
+                margin: 0 0;
+                border: none;
+                border-bottom: none;
+                color: #1a1a1a;
+                font-size: 0.88rem;
+                letter-spacing: 1px;
+                gap: 14px;
+                transition: all 0.15s ease;
+            }
+
+            .nav-item > .nav-link:hover {
+                background: rgba(26, 26, 26, 0.04);
+            }
+
+            .nav-item > .nav-link .chevron {
+                margin-left: auto;
+                font-size: 0.65rem;
+                opacity: 0.5;
+                transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+
+            .nav-item.active > .nav-link {
+                background: rgba(26, 26, 26, 0.04);
+            }
+
+            .nav-item.active > .nav-link .chevron {
+                transform: rotate(180deg);
+                opacity: 1;
+            }
+
+            .nav-item > .nav-link::after { display: none; }
+
+            .nav-item > .nav-link i:first-child {
+                font-size: 1.2rem;
+                width: 24px;
+                text-align: center;
+                color: #1a1a1a;
+            }
+
+            /* Accordion dropdown inside drawer */
+            .nav-dropdown {
+                position: static !important;
+                width: 100%;
+                border: none;
+                border-top: none;
+                border-bottom: none;
+                box-shadow: none;
+                background: #f0ede6;
+                height: auto !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                display: none;
+            }
+
+            .nav-dropdown.show {
+                display: block;
+            }
+
+            .nav-dropdown-inner { padding: 6px 0 10px; }
+            .nav-dropdown-header {
+                padding: 8px 20px 6px;
+                font-size: 0.55rem;
+                letter-spacing: 3px;
+                color: #999;
+            }
+            .nav-dropdown-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+                padding: 0 8px;
+            }
+
+            /* Dropdown link items in drawer */
+            .nav-dropdown-link {
+                padding: 11px 16px 11px 32px;
+                font-size: 0.82rem;
+                border: none;
+                border-bottom: none;
+                color: #444;
+                gap: 10px;
+                border-radius: 0;
+            }
+
+            .nav-dropdown-link:hover {
+                background: #1a1a1a;
+                color: #faf9f6;
+                padding: 11px 16px 11px 32px;
+            }
+
+            .nav-dropdown-link i {
+                font-size: 0.95rem;
+                width: 18px;
+            }
+
+            /* Drawer bottom section */
+            .nav-menu::after {
+                content: '';
+                flex: 1;
+            }
+
+            /* Nav actions */
+            .nav-actions { gap: 2px; }
+            .action-button { padding: 8px; font-size: 1rem; }
+            .session-time { display: none; }
+            .search-shortcut { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-brand a { font-size: 0.85rem; letter-spacing: 1px; }
+            .nav-menu { width: 280px; }
+        }
+
+        /* ============ CONTENT ============ */
+        .content {
+            padding-top: 70px;
+            min-height: calc(100vh - 70px);
+            position: relative;
+        }
+
+        /* ============ USER PROFILE ============ */
+        .user-profile {
+            position: relative;
+            margin-left: 6px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            background: transparent;
+            border: 1.5px solid rgba(26, 26, 26, 0.15);
+            transition: all 0.12s ease;
+        }
+
+        .user-info:hover {
+            background: #1a1a1a;
+            color: #faf9f6;
+            border-color: #1a1a1a;
+        }
+
+        .user-info:hover i,
+        .user-info:hover span {
+            color: #faf9f6;
+        }
+
+        .user-info i { font-size: 1.05rem; color: #1a1a1a; }
+
+        .user-info span {
+            color: #1a1a1a;
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-family: 'Comic Neue', cursive;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 250px;
+            background: #faf9f6;
+            border: 1.5px solid #1a1a1a;
+            padding: 16px;
+            box-shadow: 3px 3px 0 rgba(26, 26, 26, 0.08);
+            display: none;
+            z-index: 1001;
+        }
+
+        .user-dropdown.show { display: block; }
+
+        .user-meta {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(26, 26, 26, 0.12);
+            margin-bottom: 10px;
+        }
+
+        .user-meta div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.82rem;
+            color: #5a5a5a;
+            font-family: 'Comic Neue', cursive;
+        }
+
+        .user-meta div:last-child { margin-bottom: 0; }
+        .user-meta span { font-weight: 700; color: #1a1a1a; }
+
+        .logout-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px;
+            color: #1a1a1a;
+            text-decoration: none;
+            border: 1.5px solid #1a1a1a;
+            font-weight: 700;
+            font-family: 'Comic Neue', cursive;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            background: #faf9f6;
+            transition: all 0.12s ease;
+        }
+
+        .logout-link:hover {
+            background: #1a1a1a;
+            color: #faf9f6;
+        }
+
+        .logout-link i { font-size: 0.95rem; }
+
+        @media (max-width: 768px) {
+            .user-dropdown {
+                position: fixed;
+                top: 62px; right: 10px;
+                width: calc(100% - 20px);
+                max-width: 280px;
+            }
+            .user-info span { display: none; }
+            .user-info { padding: 7px; }
+        }
+
+        /* ============ SEARCH - COMMAND PALETTE ============ */
+        .search-backdrop {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(26, 26, 26, 0.18);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            z-index: 9998;
+            display: none;
+        }
+
+        .search-backdrop.show { display: block; }
+
+        .search-container {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            width: 560px;
+            max-width: 92vw;
+            background: #faf9f6;
+            border: 1.5px solid #1a1a1a;
+            padding: 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 3px 3px 0 rgba(26, 26, 26, 0.08);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+            z-index: 9999;
+            max-height: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            overflow: hidden;
+        }
+
+        .search-container.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .search-input {
+            width: 100% !important;
+            padding: 16px 20px;
+            border: none !important;
+            border-bottom: 1px solid rgba(26, 26, 26, 0.08) !important;
+            font-size: 1rem;
+            background: transparent;
+            color: #1a1a1a;
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            outline: none;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .search-input::placeholder { color: #8a8a8a; }
+        .search-input:focus { border-bottom-color: rgba(26, 26, 26, 0.2); }
+
+        .search-results {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .search-results::-webkit-scrollbar { width: 4px; }
+        .search-results::-webkit-scrollbar-track { background: transparent; }
+        .search-results::-webkit-scrollbar-thumb { background: #c8c5be; border-radius: 2px; }
+
+        .search-result-item {
+            padding: 11px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 2px;
+            background: transparent;
+            border: none;
+            border-left: 3px solid transparent;
+            transition: all 0.08s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .search-result-item:hover,
+        .search-result-item.active {
+            background: rgba(26, 26, 26, 0.05);
+            border-left-color: #1a1a1a;
+        }
+
+        .search-result-item i {
+            color: #8a8a8a;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+            width: 28px;
+            text-align: center;
+        }
+
+        .search-result-item:hover i,
+        .search-result-item.active i { color: #1a1a1a; }
+
+        .search-result-item .result-content {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .search-result-item .result-title {
+            font-weight: 700;
+            color: #2d2d2d;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+            font-family: 'Comic Neue', cursive;
+        }
+
+        .search-result-item .result-subtitle {
+            font-size: 0.7rem;
+            color: #8a8a8a;
+            font-family: 'Comic Neue', cursive;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-hint {
+            padding: 8px 20px;
+            font-size: 0.68rem;
+            color: #8a8a8a;
+            font-family: 'Comic Neue', cursive;
+            border-top: 1px solid rgba(26, 26, 26, 0.06);
+            display: flex;
+            gap: 16px;
+        }
+
+        .search-hint kbd {
+            background: rgba(26, 26, 26, 0.04);
+            border: 1px solid rgba(26, 26, 26, 0.08);
+            padding: 1px 5px;
+            font-size: 0.62rem;
+            font-family: 'Courier New', monospace;
+            margin-right: 3px;
+        }
+
+        .no-results {
+            padding: 30px;
+            text-align: center;
+            color: #8a8a8a;
+            font-size: 0.85rem;
+            font-weight: 700;
+            font-family: 'Comic Neue', cursive;
+        }
+
+        @media (max-width: 768px) {
+            .search-container {
+                width: calc(100% - 20px);
+                max-width: none;
+                top: 12%;
+            }
+            .search-input { font-size: 16px; padding: 16px; }
+        }
+
+        .search-spinner {
+            display: none;
+            width: 16px; height: 16px;
+            border: 2px solid rgba(26, 26, 26, 0.1);
+            border-top: 2px solid #1a1a1a;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin: 14px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ============ SESSION TIMER ============ */
+        .session-time {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            background: transparent;
+            color: #1a1a1a;
+            border: 1px solid rgba(26, 26, 26, 0.12);
+            font-family: 'Comic Neue', cursive;
+        }
+
+        .session-time i { color: #5a5a5a; font-size: 0.85rem; }
+
+        .session-time span {
+            color: #1a1a1a;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .session-time { display: none; }
+        }
+
+        /* ============ SWEETALERT2 ============ */
+        .swal2-popup {
+            border: 1.5px solid #1a1a1a !important;
+            box-shadow: 4px 4px 0 rgba(26, 26, 26, 0.08) !important;
+            border-radius: 0 !important;
+            background: #faf9f6 !important;
+            font-family: 'Comic Neue', cursive !important;
+        }
+
+        .swal2-title {
+            font-family: 'Comic Neue', cursive !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px !important;
+            color: #1a1a1a !important;
+        }
+
+        .swal2-html-container {
+            font-family: 'Comic Neue', cursive !important;
+            color: #2d2d2d !important;
+        }
+
+        .swal2-confirm, .swal2-cancel {
+            border: 1.5px solid #1a1a1a !important;
+            box-shadow: 2px 2px 0 rgba(26, 26, 26, 0.1) !important;
+            border-radius: 0 !important;
+            font-family: 'Comic Neue', cursive !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px !important;
+        }
+
+        </style>
+</head>
+<body>
+    <!-- Background Animation Canvas -->
+    <canvas id="bgCanvas"></canvas>
+    <!-- Particle Trail Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" />
+
+        <!-- Mobile Nav Backdrop (must be outside nav to avoid stacking context) -->
+        <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+
+        <!-- Navigation Bar -->
+        <nav class="modern-nav">
+            <div class="nav-container">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="bx bx-menu"></i>
+                </button>
+                <div class="nav-brand">
+                    <a href="#">WorkTree</a>
+                </div>
+
+                <div class="nav-menu" id="navMenu">
+                    <!-- Drawer header (visible only on mobile) -->
+                    <div class="mobile-drawer-header">
+                        <a href="#" class="drawer-brand">WorkTree</a>
+                        <button type="button" class="mobile-drawer-close" id="mobileDrawerClose">
+                            <i class="bx bx-x"></i>
+                        </button>
+                    </div>
+                    <span class="mobile-drawer-section">Navigation</span>
+
+                    <div class="nav-item">
+                        <a href="TaskStatus.aspx" class="nav-link" data-page-code="HOME">
+                            <i class="bx bx-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+
+                    <div class="nav-item" id="workMenu">
+                        <a href="#" class="nav-link">
+                            <i class="bx bx-briefcase"></i>
+                            <span>Work</span>
+                            <i class="bx bx-chevron-down chevron"></i>
+                        </a>
+                        <div class="nav-dropdown" id="workSubMenu">
+                            <div class="nav-dropdown-inner">
+                                <div class="nav-dropdown-header">Work Pages</div>
+                                <div class="nav-dropdown-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nav-item" id="systemMenu">
+                        <a href="#" class="nav-link">
+                            <i class="bx bx-cog"></i>
+                            <span>System</span>
+                            <i class="bx bx-chevron-down chevron"></i>
+                        </a>
+                        <div class="nav-dropdown" id="systemSubMenu">
+                            <div class="nav-dropdown-inner">
+                                <div class="nav-dropdown-header">System Pages</div>
+                                <div class="nav-dropdown-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nav-item">
+                        <a href="TPorfolio.aspx" class="nav-link" data-page-code="PORTFOLIO">
+                            <i class="bx bx-folder"></i>
+                            <span>Portfolio</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-actions">
+                    <div class="session-time">
+                        <i class="bx bx-time"></i>
+                        <span id="sessionTime">00:00:00</span>
+                    </div>
+                    <span class="search-shortcut">Ctrl+K</span>
+                    <button type="button" class="action-button" id="searchToggle">
+                        <i class="bx bx-search"></i>
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-info" onclick="toggleUserDropdown()">
+                            <i class="bx bx-user-circle"></i>
+                            <span runat="server" id="userLabel">User Info</span>
+                            <i class="bx bx-chevron-down"></i>
+                        </div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="user-meta">
+                                <div class="user-code">Code: <span id="lblUserCode" runat="server"></span></div>
+                                <div class="user-name">Name: <span id="lblUserName" runat="server"></span></div>
+                                <div class="user-role">Role: <span id="lblUserRole" runat="server"></span></div>
+                            </div>
+                            <hr />
+                            <a href="Logout.aspx" class="logout-link">
+                                <i class="bx bx-log-out"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Search Command Palette (outside nav for proper fixed positioning) -->
+        <div class="search-backdrop" id="searchBackdrop"></div>
+        <div class="search-container" id="searchContainer">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search pages..." autocomplete="off" />
+            <div class="search-spinner" id="searchSpinner"></div>
+            <div class="search-results" id="searchResults"></div>
+            <div class="search-hint">
+                <span><kbd>&#8593;</kbd><kbd>&#8595;</kbd> Navigate</span>
+                <span><kbd>Enter</kbd> Open</span>
+                <span><kbd>Esc</kbd> Close</span>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <!-- Floating Chat Box -->
+        <div id="chatWidget" class="chat-widget">
+            <!-- Chat Toggle Button -->
+            <div id="chatToggle" class="chat-toggle">
+                <i class="bx bx-message-dots"></i>
+                <span id="chatUnreadBadge" class="chat-unread-badge">0</span>
+            </div>
+
+            <!-- Chat Window -->
+            <div id="chatWindow" class="chat-window">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="chat-header-title">
+                        <i class="bx bx-message-dots"></i>
+                        <span id="chatHeaderText">Messages</span>
+                    </div>
+                    <div class="chat-header-actions">
+                        <button id="chatMinimizeBtn" type="button" class="chat-action-btn" title="Minimize">
+                            <i class="bx bx-minus"></i>
+                        </button>
+                        <button id="chatCloseBtn" type="button" class="chat-action-btn" title="Close">
+                            <i class="bx bx-x"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Content -->
+                <div class="chat-content">
+                    <!-- Conversations List -->
+                    <div id="conversationsList" class="conversations-list">
+                        <div class="conversations-header">
+                            <div class="conversations-title">Conversations</div>
+                            <button id="newChatBtn" type="button" class="new-chat-btn" title="New Chat">
+                                <i class="bx bx-plus"></i>
+                            </button>
+                        </div>
+                        <div class="conversations-search">
+                            <input type="text" id="conversationSearch" placeholder="Search conversations..." class="conversation-search-input">
+                        </div>
+                        <div id="conversationsContainer" class="conversations-container">
+                            <!-- Conversations will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="chat-messages-header">
+                            <button id="backToConversations" type="button" class="back-btn">
+                                <i class="bx bx-arrow-back"></i>
+                            </button>
+                            <div class="chat-recipient-info">
+                                <div id="chatRecipientName" class="recipient-name">Select a conversation</div>
+                                <div id="chatRecipientStatus" class="recipient-status"></div>
+                            </div>
+                            <div class="chat-message-actions">
+                                <button id="clearChatBtn" type="button" class="chat-action-btn" title="Clear chat history">
+                                    <i class="bx bx-trash"></i>
+                                </button>
+                                <button id="chatSearchBtn" type="button" class="chat-action-btn" title="Search in chat">
+                                    <i class="bx bx-search"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="messagesContainer" class="messages-container">
+                            <!-- Messages will be loaded here -->
+                        </div>
+
+                        <!-- Scroll to Bottom Button -->
+                        <button id="scrollToBottomBtn" type="button" class="scroll-to-bottom-btn" title="Scroll to bottom">
+                            <i class="bx bx-chevron-down"></i>
+                        </button>
+
+                        <div id="typingIndicator" class="typing-indicator">
+                            <div class="typing-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span id="typingText">Someone is typing...</span>
+                        </div>
+
+                        <div class="message-input-container">
+                            <div id="replyPreview" class="reply-preview">
+                                <div class="reply-content">
+                                    <div class="reply-sender"></div>
+                                    <div class="reply-message"></div>
+                                </div>
+                                <button id="cancelReply" type="button" class="cancel-reply">
+                                    <i class="bx bx-x"></i>
+                                </button>
+                            </div>
+                            <div class="message-input-wrapper">
+                                <textarea id="messageInput" placeholder="Type a message..." class="message-input" rows="1"></textarea>
+                                <div class="message-actions">
+                                    <button id="sendMessageBtn" type="button" class="send-btn" disabled>
+                                        <i class="bx bx-send"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Chat Modal -->
+        <div id="newChatModal" class="chat-modal">
+            <div class="chat-modal-content">
+                <div class="chat-modal-header">
+                    <h3>Start New Conversation</h3>
+                    <button id="closeNewChatModal" type="button" class="chat-action-btn">
+                        <i class="bx bx-x"></i>
+                    </button>
+                </div>
+                <div class="chat-modal-body">
+                    <div class="user-search">
+                        <input type="text" id="userSearchInput" placeholder="Search users..." class="user-search-input">
+                    </div>
+                    <div id="availableUsers" class="available-users">
+                        <!-- Available users will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Assistant Widget -->
+        <div class="ai-assistant-widget" id="aiAssistantWidget">
+            <div class="ai-assistant-toggle" id="aiAssistantToggle" title="AI Assistant (Ctrl+/)">
+                <i class="bx bx-bot"></i>
+            </div>
+            <div class="ai-assistant-panel" id="aiAssistantPanel">
+                <div class="ai-assistant-header">
+                    <span class="ai-assistant-header-title">
+                        <i class="bx bx-bot"></i> Assistant
+                    </span>
+                    <button type="button" class="ai-mode-toggle" id="aiModeToggle" title="Pattern mode (click for AI mode)">
+                        <i class="bx bx-chip"></i>
+                        <span>AI</span>
+                    </button>
+                    <button type="button" class="ai-assistant-close" id="aiAssistantClose" title="Close">
+                        <i class="bx bx-x"></i>
+                    </button>
+                </div>
+                <div class="ai-assistant-messages" id="aiAssistantMessages"></div>
+                <div class="ai-voice-visualizer" id="aiVoiceVisualizer">
+                    <div class="ai-viz-bars">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="ai-viz-label">Listening...</div>
+                </div>
+                <div class="ai-assistant-input-area">
+                    <input type="text" class="ai-assistant-input" id="aiAssistantInput"
+                           placeholder="Ask me anything..." autocomplete="off" />
+                    <button type="button" class="ai-mic-btn" id="aiMicBtn" title="Hold to speak">
+                        <i class="bx bx-microphone"></i>
+                    </button>
+                    <button type="button" class="ai-listen-btn" id="aiListenBtn" title="Continuous listening OFF">
+                        <i class="bx bx-radio"></i>
+                    </button>
+                    <button type="button" class="ai-speak-btn active" id="aiSpeakBtn" title="Voice output ON">
+                        <i class="bx bx-volume-full"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script src="../Scripts/AIAssistant.js"></script>
+        <script src="../Scripts/AIAssistantIntents.js"></script>
+        <script>
+            $(document).ready(function () {
+                if (window.AIAssistant && window.AIAssistant._registry) {
+                    window.aiAssistant = new window.AIAssistant.UIController(
+                        window.AIAssistant._registry,
+                        {
+                            employeeId: '<%= userCode %>',
+                            employeeName: '<%= userName %>',
+                            role: '<%= role %>'
+                        }
+                    );
+                }
+            });
+        </script>
+
+        <!-- Your existing scripts -->
+     <script>
+        // ============================================
+        // CURSOR TRAIL SYSTEM (4 modes)
+        // ============================================
+        (function () {
+            var canvas = document.getElementById('particleCanvas');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            var particles = [];
+            var lastX = -100, lastY = -100;
+            var currentMode = localStorage.getItem('cursorAnimation') || 'particle';
+            var codeChars = ['0','1','{','}','<','>',';','/','//','=>','()','[]'];
+            var sparkColors = ['#e15759','#f28e2b','#59a14f','#4e79a7','#edc949'];
+
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            resize();
+            window.addEventListener('resize', resize);
+
+            function spawnParticle(mx, my) {
+                var p = { x: mx, y: my, life: 1 };
+                switch (currentMode) {
+                    case 'coderain':
+                        p.ch = codeChars[Math.floor(Math.random() * codeChars.length)];
+                        p.x += (Math.random() - 0.5) * 8;
+                        p.y += (Math.random() - 0.5) * 4;
+                        p.vx = (Math.random() - 0.5) * 0.3;
+                        p.vy = Math.random() * 0.7 + 0.8;
+                        p.decay = 0.012 + Math.random() * 0.01;
+                        p.size = Math.floor(Math.random() * 5) + 10;
+                        break;
+                    case 'minimal':
+                        p.x += (Math.random() - 0.5) * 4;
+                        p.y += (Math.random() - 0.5) * 4;
+                        p.vx = (Math.random() - 0.5) * 0.2;
+                        p.vy = Math.random() * 0.3 + 0.1;
+                        p.decay = 0.03 + Math.random() * 0.02;
+                        p.size = Math.random() * 2 + 2;
+                        break;
+                    case 'pixelsparks':
+                        p.x += (Math.random() - 0.5) * 6;
+                        p.y += (Math.random() - 0.5) * 6;
+                        p.vx = (Math.random() - 0.5) * 3;
+                        p.vy = (Math.random() - 0.5) * 3;
+                        p.decay = 0.02 + Math.random() * 0.02;
+                        p.size = Math.floor(Math.random() * 3) + 2;
+                        p.color = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+                        break;
+                    default: // particle
+                        p.x += (Math.random() - 0.5) * 6;
+                        p.y += (Math.random() - 0.5) * 6;
+                        p.vx = (Math.random() - 0.5) * 0.8;
+                        p.vy = Math.random() * 0.5 + 0.2;
+                        p.decay = 0.015 + Math.random() * 0.015;
+                        p.size = Math.random() * 2 + 0.8;
+                        break;
+                }
+                return p;
+            }
+
+            function drawParticle(p) {
+                ctx.globalAlpha = p.life * 0.6;
+                switch (currentMode) {
+                    case 'coderain':
+                        ctx.fillStyle = '#1a1a1a';
+                        ctx.font = p.size + 'px monospace';
+                        ctx.fillText(p.ch, p.x, p.y);
+                        break;
+                    case 'minimal':
+                        ctx.fillStyle = '#1a1a1a';
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+                        ctx.fill();
+                        break;
+                    case 'pixelsparks':
+                        ctx.fillStyle = p.color;
+                        var s = p.size * p.life;
+                        ctx.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+                        break;
+                    default: // particle
+                        ctx.fillStyle = '#1a1a1a';
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+                        ctx.fill();
+                        break;
+                }
+            }
+
+            document.addEventListener('mousemove', function (e) {
+                var mx = e.clientX, my = e.clientY;
+                var dx = mx - lastX, dy = my - lastY;
+                var dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist > 3) {
+                    var maxCount = currentMode === 'minimal' ? 2 : (currentMode === 'pixelsparks' ? 6 : 4);
+                    var count = Math.min(Math.floor(dist / 4), maxCount);
+                    for (var i = 0; i < count; i++) {
+                        particles.push(spawnParticle(mx, my));
+                    }
+                    lastX = mx; lastY = my;
+                }
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (var i = particles.length - 1; i >= 0; i--) {
+                    var p = particles[i];
+                    p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+                    if (p.life <= 0) { particles.splice(i, 1); continue; }
+                    drawParticle(p);
+                }
+                ctx.globalAlpha = 1;
+                if (particles.length > 200) particles.splice(0, particles.length - 200);
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            if ('ontouchstart' in window) canvas.style.display = 'none';
+
+            // Public API for switching animation
+            window.setCursorAnimation = function (type) {
+                currentMode = type;
+                particles.length = 0;
+                localStorage.setItem('cursorAnimation', type);
+            };
+            window.getCursorAnimation = function () { return currentMode; };
+        })();
+
+        // ============================================
+        // BACKGROUND ANIMATION - floating sketch elements
+        // ============================================
+        (function () {
+            const canvas = document.getElementById('bgCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let shapes = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            // Create floating shapes
+            const shapeCount = 18;
+            for (let i = 0; i < shapeCount; i++) {
+                shapes.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    vx: (Math.random() - 0.5) * 0.15,
+                    vy: (Math.random() - 0.5) * 0.12,
+                    type: Math.floor(Math.random() * 4), // 0=circle, 1=cross, 2=line, 3=square
+                    size: Math.random() * 12 + 6,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.003,
+                    opacity: Math.random() * 0.04 + 0.015
+                });
+            }
+
+            function drawShape(s) {
+                ctx.save();
+                ctx.translate(s.x, s.y);
+                ctx.rotate(s.rotation);
+                ctx.globalAlpha = s.opacity;
+                ctx.strokeStyle = '#1a1a1a';
+                ctx.lineWidth = 1;
+
+                switch (s.type) {
+                    case 0: // circle
+                        ctx.beginPath();
+                        ctx.arc(0, 0, s.size, 0, Math.PI * 2);
+                        ctx.stroke();
+                        break;
+                    case 1: // cross
+                        ctx.beginPath();
+                        ctx.moveTo(-s.size, 0);
+                        ctx.lineTo(s.size, 0);
+                        ctx.moveTo(0, -s.size);
+                        ctx.lineTo(0, s.size);
+                        ctx.stroke();
+                        break;
+                    case 2: // diagonal line
+                        ctx.beginPath();
+                        ctx.moveTo(-s.size, -s.size * 0.5);
+                        ctx.lineTo(s.size, s.size * 0.5);
+                        ctx.stroke();
+                        break;
+                    case 3: // small square
+                        ctx.strokeRect(-s.size * 0.5, -s.size * 0.5, s.size, s.size);
+                        break;
+                }
+                ctx.restore();
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                shapes.forEach(s => {
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.rotation += s.rotSpeed;
+
+                    // Wrap around screen edges
+                    if (s.x < -50) s.x = canvas.width + 50;
+                    if (s.x > canvas.width + 50) s.x = -50;
+                    if (s.y < -50) s.y = canvas.height + 50;
+                    if (s.y > canvas.height + 50) s.y = -50;
+
+                    drawShape(s);
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // ============================================
+        // GSAP NAV - SCROLL EFFECT
+        // ============================================
+        (function () {
+            const nav = document.querySelector('.modern-nav');
+            window.addEventListener('scroll', function () {
+                if ((window.scrollY || document.documentElement.scrollTop) > 10) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+        })();
+
+        // ============================================
+        // MOBILE MENU - SLIDE DRAWER (GSAP)
+        // ============================================
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
+        const navContainer = navMenu.parentElement; // original parent (.nav-container)
+        const formEl = document.getElementById('form1'); // top-level form
+
+        function isMobileNav() { return window.innerWidth <= 1024; }
+
+        // Move drawer out of nav so it escapes the nav's stacking context (z-index: 1000)
+        // This lets the drawer sit above the backdrop which is also outside the nav
+        var navActions = navContainer.querySelector('.nav-actions');
+        function ensureDrawerPosition() {
+            if (isMobileNav() && navMenu.parentElement === navContainer) {
+                // Move after backdrop (both are siblings outside nav)
+                mobileNavBackdrop.parentElement.insertBefore(navMenu, mobileNavBackdrop.nextSibling);
+            } else if (!isMobileNav() && navMenu.parentElement !== navContainer) {
+                // Move back inside nav before .nav-actions for desktop layout
+                navContainer.insertBefore(navMenu, navActions);
+            }
+        }
+        ensureDrawerPosition();
+
+        function hideFloatingWidgets() {
+            var chatWidget = document.querySelector('.chat-widget');
+            var aiWidget = document.querySelector('.ai-assistant-widget');
+            if (chatWidget) chatWidget.style.display = 'none';
+            if (aiWidget) aiWidget.style.display = 'none';
+        }
+
+        function showFloatingWidgets() {
+            var chatWidget = document.querySelector('.chat-widget');
+            var aiWidget = document.querySelector('.ai-assistant-widget');
+            if (chatWidget) chatWidget.style.display = '';
+            if (aiWidget) aiWidget.style.display = '';
+        }
+
+        function openMobileDrawer() {
+            navMenu.classList.add('active');
+            mobileNavBackdrop.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            hideFloatingWidgets();
+
+            gsap.fromTo(navMenu,
+                { x: '-100%' },
+                { x: '0%', duration: 0.35, ease: 'power3.out' }
+            );
+            gsap.to(mobileNavBackdrop, { opacity: 1, duration: 0.3 });
+
+            const items = navMenu.querySelectorAll('.nav-item');
+            gsap.fromTo(items,
+                { opacity: 0, x: -20 },
+                { opacity: 1, x: 0, duration: 0.35, stagger: 0.04, ease: 'power2.out', delay: 0.1, clearProps: 'all' }
+            );
+
+            mobileMenuBtn.querySelector('i').classList.remove('bx-menu');
+            mobileMenuBtn.querySelector('i').classList.add('bx-x');
+        }
+
+        function closeMobileDrawer() {
+            gsap.to(navMenu, {
+                x: '-100%', duration: 0.25, ease: 'power2.in',
+                onComplete: function () {
+                    navMenu.classList.remove('active');
+                    gsap.set(navMenu, { clearProps: 'all' });
+                    document.body.style.overflow = '';
+                    showFloatingWidgets();
+                }
+            });
+            gsap.to(mobileNavBackdrop, {
+                opacity: 0, duration: 0.2,
+                onComplete: function () { mobileNavBackdrop.classList.remove('show'); }
+            });
+
+            mobileMenuBtn.querySelector('i').classList.remove('bx-x');
+            mobileMenuBtn.querySelector('i').classList.add('bx-menu');
+            closeAllDropdowns(true);
+        }
+
+        mobileMenuBtn.addEventListener('click', function () {
+            if (navMenu.classList.contains('active')) {
+                closeMobileDrawer();
+            } else {
+                openMobileDrawer();
+            }
+        });
+
+        mobileNavBackdrop.addEventListener('click', closeMobileDrawer);
+
+        // Close button inside drawer
+        var drawerCloseBtn = document.getElementById('mobileDrawerClose');
+        if (drawerCloseBtn) {
+            drawerCloseBtn.addEventListener('click', closeMobileDrawer);
+        }
+
+        // ============================================
+        // DROPDOWN TOGGLE (GSAP)
+        // ============================================
+        let activeDropdownTL = null;
+
+        function closeAllDropdowns(skipAnimation) {
+            if (activeDropdownTL) {
+                activeDropdownTL.kill();
+                activeDropdownTL = null;
+            }
+
+            const mobile = isMobileNav();
+
+            document.querySelectorAll('.nav-dropdown.show').forEach(d => {
+                var links = d.querySelectorAll('.nav-dropdown-link');
+                if (mobile || skipAnimation) {
+                    d.classList.remove('show');
+                    d.removeAttribute('style');
+                    links.forEach(function (l) { l.removeAttribute('style'); });
+                } else {
+                    const tl = gsap.timeline({
+                        onComplete: () => {
+                            d.classList.remove('show');
+                            d.removeAttribute('style');
+                            links.forEach(function (l) { l.removeAttribute('style'); });
+                        }
+                    });
+                    tl.to(links, {
+                        opacity: 0, y: -6,
+                        duration: 0.12, stagger: 0.02, ease: 'power2.in'
+                    });
+                    tl.to(d, {
+                        height: 0, opacity: 0,
+                        duration: 0.22, ease: 'power3.inOut'
+                    }, '-=0.08');
+                }
+            });
+
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        }
+
+        function openDropdownGSAP(item, dropdown) {
+            item.classList.add('active');
+            dropdown.classList.add('show');
+
+            // Measure natural height while invisible (opacity: 0 from CSS default)
+            gsap.set(dropdown, { height: 'auto', visibility: 'visible' });
+            const naturalHeight = dropdown.offsetHeight;
+            gsap.set(dropdown, { height: 0, opacity: 0 });
+
+            const links = dropdown.querySelectorAll('.nav-dropdown-link');
+            gsap.set(links, { opacity: 0, y: 14 });
+
+            activeDropdownTL = gsap.timeline({
+                onComplete: function () {
+                    // Force-remove ALL GSAP inline styles from links after full animation
+                    links.forEach(function (link) {
+                        link.removeAttribute('style');
+                    });
+                }
+            });
+
+            // Panel reveal
+            activeDropdownTL.to(dropdown, {
+                height: naturalHeight,
+                opacity: 1,
+                duration: 0.35,
+                ease: 'power3.out'
+            });
+
+            // Stagger items in
+            activeDropdownTL.to(links, {
+                opacity: 1,
+                y: 0,
+                duration: 0.3,
+                stagger: 0.04,
+                ease: 'power2.out'
+            }, '-=0.2');
+        }
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            const link = item.querySelector('.nav-link');
+            const dropdown = item.querySelector('.nav-dropdown');
+
+            if (link && dropdown) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const isOpen = dropdown.classList.contains('show');
+
+                    if (isMobileNav()) {
+                        // Simple toggle on mobile
+                        closeAllDropdowns(true);
+                        if (!isOpen) {
+                            dropdown.classList.add('show');
+                            item.classList.add('active');
+                        }
+                    } else {
+                        // GSAP animation on desktop
+                        closeAllDropdowns(true);
+                        if (!isOpen) {
+                            openDropdownGSAP(item, dropdown);
+                        }
+                    }
+                });
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-item') && !e.target.closest('.nav-dropdown')) {
+                closeAllDropdowns();
+            }
+            // Close drawer when clicking a link on mobile
+            if (isMobileNav() && e.target.closest('.nav-dropdown-link')) {
+                closeMobileDrawer();
+            }
+        });
+
+        // Close drawer when clicking a direct nav link (no dropdown) on mobile
+        document.querySelectorAll('.nav-item > .nav-link[href]').forEach(function (link) {
+            if (link.getAttribute('href') !== '#') {
+                link.addEventListener('click', function () {
+                    if (isMobileNav()) closeMobileDrawer();
+                });
+            }
+        });
+
+        // Clean up GSAP styles on viewport resize across breakpoint
+        let wasMobileNav = isMobileNav();
+        window.addEventListener('resize', () => {
+            const nowMobile = isMobileNav();
+            if (wasMobileNav !== nowMobile) {
+                // Close drawer if switching to desktop
+                if (!nowMobile && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    gsap.set(navMenu, { clearProps: 'all' });
+                    mobileNavBackdrop.classList.remove('show');
+                    document.body.style.overflow = '';
+                    mobileMenuBtn.querySelector('i').classList.remove('bx-x');
+                    mobileMenuBtn.querySelector('i').classList.add('bx-menu');
+                    showFloatingWidgets();
+                }
+                ensureDrawerPosition();
+                closeAllDropdowns(true);
+                document.querySelectorAll('.nav-dropdown').forEach(d => {
+                    gsap.set(d, { clearProps: 'all' });
+                });
+                wasMobileNav = nowMobile;
+            }
+        });
+
+        // ============================================
+        // SEARCH - COMMAND PALETTE
+        // ============================================
+        const searchToggle = document.getElementById('searchToggle');
+        const searchContainer = document.getElementById('searchContainer');
+        const searchBackdrop = document.getElementById('searchBackdrop');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const searchSpinner = document.getElementById('searchSpinner');
+        let searchTimeout;
+        let activeResultIndex = -1;
+
+        function openSearch() {
+            searchContainer.classList.add('show');
+            searchBackdrop.classList.add('show');
+            searchInput.value = '';
+            activeResultIndex = -1;
+            loadAllPages();
+            // Focus after transition
+            setTimeout(() => searchInput.focus(), 50);
+        }
+
+        function closeSearch() {
+            searchContainer.classList.remove('show');
+            searchBackdrop.classList.remove('show');
+            activeResultIndex = -1;
+        }
+
+        function loadAllPages() {
+            searchSpinner.style.display = 'block';
+            searchResults.innerHTML = '';
+
+            $.ajax({
+                type: "POST",
+                url: "SearchPages.aspx/SearchPage",
+                data: JSON.stringify({ searchQuery: "" }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    searchSpinner.style.display = 'none';
+                    const results = JSON.parse(response.d);
+                    displayResults(results);
+                },
+                error: function () {
+                    searchSpinner.style.display = 'none';
+                    searchResults.innerHTML = '<div class="no-results">Error loading pages</div>';
+                }
+            });
+        }
+
+        function displayResults(results) {
+            searchResults.innerHTML = '';
+            activeResultIndex = -1;
+
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="no-results">No pages found</div>';
+                return;
+            }
+
+            results.forEach((result, index) => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'search-result-item';
+                resultItem.setAttribute('data-index', index);
+                resultItem.setAttribute('data-url', result.PageUrl);
+
+                const iconClass = getIconClass(result.PageCode || '');
+                resultItem.innerHTML = `
+                    <i class="${iconClass}"></i>
+                    <div class="result-content">
+                        <div class="result-title">${result.PageName}</div>
+                        <div class="result-subtitle">${result.PageCode}</div>
+                    </div>
+                `;
+                resultItem.addEventListener('click', () => {
+                    window.location.href = result.PageUrl;
+                    closeSearch();
+                });
+                searchResults.appendChild(resultItem);
+            });
+        }
+
+        function updateActiveResult() {
+            const items = searchResults.querySelectorAll('.search-result-item');
+            items.forEach((item, i) => {
+                item.classList.toggle('active', i === activeResultIndex);
+                if (i === activeResultIndex) {
+                    item.scrollIntoView({ block: 'nearest' });
+                }
+            });
+        }
+
+        searchToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (searchContainer.classList.contains('show')) {
+                closeSearch();
+            } else {
+                openSearch();
+            }
+        });
+
+        searchBackdrop.addEventListener('click', closeSearch);
+
+        // Ctrl+K shortcut + Escape
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                if (searchContainer.classList.contains('show')) {
+                    closeSearch();
+                } else {
+                    openSearch();
+                }
+                return;
+            }
+            if (e.key === 'Escape') {
+                if (searchContainer.classList.contains('show')) {
+                    closeSearch();
+                    e.stopPropagation();
+                    return;
+                }
+                closeAllDropdowns();
+            }
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            const query = e.target.value.trim();
+            activeResultIndex = -1;
+
+            if (query.length < 2) {
+                loadAllPages();
+                return;
+            }
+
+            searchSpinner.style.display = 'block';
+            searchResults.innerHTML = '';
+
+            searchTimeout = setTimeout(() => {
+                $.ajax({
+                    type: "POST",
+                    url: "SearchPages.aspx/SearchPage",
+                    data: JSON.stringify({ searchQuery: query }),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        searchSpinner.style.display = 'none';
+                        const results = JSON.parse(response.d);
+                        displayResults(results);
+                    },
+                    error: function () {
+                        searchSpinner.style.display = 'none';
+                        searchResults.innerHTML = '<div class="no-results">Error searching</div>';
+                    }
+                });
+            }, 250);
+        });
+
+        // Keyboard navigation
+        searchInput.addEventListener('keydown', (e) => {
+            const items = searchResults.querySelectorAll('.search-result-item');
+            if (!items.length) return;
+
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                activeResultIndex = Math.min(activeResultIndex + 1, items.length - 1);
+                updateActiveResult();
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                activeResultIndex = Math.max(activeResultIndex - 1, -1);
+                updateActiveResult();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (activeResultIndex >= 0 && items[activeResultIndex]) {
+                    const url = items[activeResultIndex].getAttribute('data-url');
+                    if (url) {
+                        window.location.href = url;
+                        closeSearch();
+                    }
+                }
+            }
+        });
+
+        // ============================================
+        // USER DROPDOWN
+        // ============================================
+        function toggleUserDropdown() {
+            const dropdown = document.getElementById("userDropdown");
+            dropdown.classList.toggle("show");
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById("userDropdown");
+            const userProfile = document.querySelector('.user-profile');
+            if (!userProfile.contains(e.target)) {
+                dropdown.classList.remove("show");
+            }
+        });
+
+        // ============================================
+        // NAVIGATION MENU - DYNAMIC LOADING
+        // ============================================
+        function loadUserPermissions() {
+            $.ajax({
+                type: "POST",
+                url: "GetUserPermissions.aspx/GetUserPermittedPages",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    const permittedPages = JSON.parse(response.d);
+                    updateNavigationMenu(permittedPages);
+                },
+                error: function (error) {
+                    console.error("Error loading permissions:", error);
+                }
+            });
+        }
+
+        function updateNavigationMenu(permittedPages) {
+            const workGrid = document.querySelector('#workSubMenu .nav-dropdown-grid');
+            const systemGrid = document.querySelector('#systemSubMenu .nav-dropdown-grid');
+
+            if (workGrid) workGrid.innerHTML = '';
+            if (systemGrid) systemGrid.innerHTML = '';
+
+            const workPages = permittedPages.filter(p => p.PageCode.startsWith('TASK_'));
+            const systemPages = permittedPages.filter(p =>
+                p.PageCode.startsWith('SYS_') ||
+                p.PageCode.startsWith('COMM_') ||
+                p.PageCode.startsWith('GEN_') ||
+                (!p.PageCode.startsWith('TASK_') && !p.PageCode.startsWith('TPORF'))
+            );
+
+            if (workPages.length > 0 && workGrid) {
+                workPages.forEach(page => workGrid.appendChild(createMenuItem(page)));
+                document.getElementById('workMenu').style.display = 'block';
+            } else {
+                document.getElementById('workMenu').style.display = 'none';
+            }
+
+            if (systemPages.length > 0 && systemGrid) {
+                systemPages.forEach(page => systemGrid.appendChild(createMenuItem(page)));
+                document.getElementById('systemMenu').style.display = 'block';
+            } else {
+                document.getElementById('systemMenu').style.display = 'none';
+            }
+        }
+
+        function createMenuItem(page) {
+            const link = document.createElement('a');
+            link.href = page.PageName + '.aspx';
+            link.className = 'nav-dropdown-link';
+            link.setAttribute('data-requires-permission', page.PageCode);
+
+            const icon = document.createElement('i');
+            icon.className = getIconClass(page.PageCode);
+            link.appendChild(icon);
+
+            const span = document.createElement('span');
+            span.textContent = page.PageName;
+            link.appendChild(span);
+
+            return link;
+        }
+
+        function getIconClass(pageCode) {
+            const iconMap = {
+                'TASK_TASK_STATUS': 'bx bx-list-check',
+                'TASK_WORK_MANAGEMENT': 'bx bx-briefcase',
+                'TASK_ASSIGN_TASK': 'bx bx-user-plus',
+                'TASK_VIEW_ASSIGNED_TASKS': 'bx bx-list-ul',
+                'TASK_CONTROL_HUB': 'bx bx-sliders',
+                'TASK_WORKSTATUSREPORT': 'bx bx-calendar-check',
+                'SYS_SETTINGS': 'bx bx-slider',
+                'SYS_ROLE_PAGE_ACCESS': 'bx bx-lock-alt',
+                'SYS_EXCEPTION_LOGGER': 'bx bx-error',
+                'SYS_ADMINWORKSTATUSREPORT': 'bx bx-group',
+                'COMM_NOTES': 'bx bx-note',
+                'COMM_SERVICES': 'bx bx-server',
+                'GEN_IMPORT': 'bx bx-import',
+                'GEN_INVOICE_UPLOAD': 'bx bx-upload',
+                'TASK_TASKASSIGNMENTCONTROL': 'bx bx-transfer-alt'
+            };
+            return iconMap[pageCode] || 'bx bx-file';
+        }
+
+        // ============================================
+        // SESSION TIMER
+        // ============================================
+        let sessionExpiryTime;
+        const WARNING_TIME = 5 * 60 * 1000;
+        let sessionWarningShown = false;
+
+        function setSessionExpiry(expiryTime) {
+            sessionExpiryTime = expiryTime;
+        }
+
+        function showSessionWarning() {
+            if (!sessionWarningShown) {
+                Swal.fire({
+                    title: 'Session Expiring',
+                    text: 'Your session expires in 5 minutes. Extend it?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Extend',
+                    cancelButtonText: 'Logout',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    confirmButtonColor: '#1a1a1a',
+                    cancelButtonColor: '#5a5a5a'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        extendSession();
+                    } else {
+                        window.location.href = 'Logout.aspx';
+                    }
+                });
+                sessionWarningShown = true;
+            }
+        }
+
+        function extendSession() {
+            $.ajax({
+                type: "POST",
+                url: "ExtendSession.aspx/ExtendSessionTime",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                data: "{}",
+                success: function (response) {
+                    const result = JSON.parse(response.d);
+                    if (result.success) {
+                        sessionExpiryTime = result.newExpiryTime;
+                        sessionWarningShown = false;
+                        Swal.fire({ title: 'Extended', icon: 'success', timer: 1500, showConfirmButton: false });
+                    }
+                },
+                error: function () {
+                    Swal.fire({ title: 'Error', text: 'Failed to extend session.', icon: 'error', confirmButtonColor: '#1a1a1a' });
+                }
+            });
+        }
+
+        function updateSessionTime() {
+            const el = document.getElementById('sessionTime');
+            function tick() {
+                const diff = new Date(sessionExpiryTime) - new Date();
+                if (diff <= 0) { el.textContent = "00:00:00"; window.location.href = "Login.aspx"; return; }
+                if (diff <= WARNING_TIME && !sessionWarningShown) showSessionWarning();
+                const h = Math.floor(diff / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                el.textContent = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+            }
+            setInterval(tick, 1000);
+            tick();
+        }
+
+        // ============================================
+        // INIT
+        // ============================================
+        $(document).ready(function() {
+            loadUserPermissions();
+            updateSessionTime();
+            if (window.chatSystem) {
+                window.chatSystem.currentUserCode = '<%=userCode%>';
+            }
+        });
+    </script>
+    </form>
+</body>
+</html>

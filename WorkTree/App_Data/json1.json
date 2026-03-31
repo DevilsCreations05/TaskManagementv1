@@ -1,0 +1,315 @@
+﻿{
+  "DeviceId": "eeb66cc1-a38a-4fa3-9317-7c0438c79ad4",
+  "EInvoice": {
+    "ProfileID": "reporting:1.0",
+    "ID": {
+      "en": "test001",
+      "ar": null
+    },
+    "InvoiceTypeCode": {
+      "name": "0100100",
+      "value": "388"
+    },
+    "IssueDate": "2024-09-09",
+    "IssueTime": "08:41:47",
+    "Delivery": [
+      {
+        "ActualDeliveryDate": "2024-09-11",
+        "LatestDeliveryDate": ""
+      }
+    ],
+    "BillingReference": [
+      {
+        "InvoiceDocumentReference": {
+          "ID": {
+            "ar": null,
+            "en": ""
+          }
+        }
+      }
+    ],
+    "OrderReference": {
+      "ID": {
+        "ar": null,
+        "en": ""
+      }
+    },
+    "ContractDocumentReference": [
+      {
+        "ID": {
+          "ar": null,
+          "en": ""
+        }
+      }
+    ],
+    "DocumentCurrencyCode": "SAR",
+    "TaxCurrencyCode": "SAR",
+    "AccountingSupplierParty": {
+      "Party": {
+        "PartyLegalEntity": {
+          "RegistrationName": {
+            "en": "{{seller name}}",
+            "ar": "{{seller name}}"
+          }
+        },
+        "PartyTaxScheme": {
+          "CompanyID": "{{VAT}}",
+          "TaxScheme": {
+            "ID": "VAT"
+          }
+        },
+        "PartyIdentification": {
+          "ID": {
+            "schemeID": "SAG",
+            "value": "{{number}}"
+          }
+        },
+        "PostalAddress": {
+          "StreetName": {
+            "en": "2nd Industrial City",
+            "ar": "7544 .ب .ص"
+          },
+          "AdditionalStreetName": {
+            "en": "",
+            "ar": null
+          },
+          "BuildingNumber": {
+            "en": "3548",
+            "ar": null
+          },
+          "PlotIdentification": {
+            "en": "",
+            "ar": null
+          },
+          "CityName": {
+            "en": "Dammam",
+            "ar": "31472 الدمام"
+          },
+          "CitySubdivisionName": {
+            "en": "",
+            "ar": "3145 الدمام"
+          },
+          "PostalZone": "31472",
+          "CountrySubentity": {
+            "en": "",
+            "ar": null
+          },
+          "Country": {
+            "IdentificationCode": "SA"
+          }
+        }
+      }
+    },
+    "AccountingCustomerParty": {
+      "Party": {
+        "PartyLegalEntity": {
+          "RegistrationName": {
+            "en": "{{buyername}}",
+            "ar": "{{buyername}}"
+          }
+        },
+        "PartyTaxScheme": {
+          "CompanyID": "{{BuyerVAT}}",
+          "TaxScheme": {
+            "ID": "VAT"
+          }
+        },
+        "PartyIdentification": {
+          "ID": {
+            "schemeID": "SAG",
+            "value": "{value}"
+          }
+        },
+        "PostalAddress": {
+          "StreetName": {
+            "en": "Airport Road, Al-Qastal",
+            "ar": ""
+          },
+          "AdditionalStreetName": {
+            "en": "",
+            "ar": null
+          },
+          "BuildingNumber": {
+            "en": "3238",
+            "ar": null
+          },
+          "PlotIdentification": {
+            "en": "",
+            "ar": null
+          },
+          "CityName": {
+            "en": "Amman",
+            "ar": ""
+          },
+          "CitySubdivisionName": {
+            "en": "",
+            "ar": ""
+          },
+          "PostalZone": "11118",
+          "CountrySubentity": {
+            "en": "",
+            "ar": null
+          },
+          "Country": {
+            "IdentificationCode": "JO"
+          }
+        }
+      }
+    },
+    "InvoiceLine": [
+      {
+        "ID": "000040",
+        "Item": {
+          "Name": {
+            "en": "{{name}}",
+            "ar": null
+          },
+          "ClassifiedTaxCategory": {
+            "ID": "O",
+            "Percent": "0.00",
+            "TaxScheme": {
+              "ID": "VAT"
+            }
+          }
+        },
+        "Price": {
+          "AllowanceCharge": {
+            "ChargeIndicator": "false",
+            "BaseAmount": {
+              "currencyID": "SAR",
+              "value": "1.25"
+            },
+            "Amount": {
+              "currencyID": "SAR",
+              "value": "0.00"
+            }
+          },
+          "PriceAmount": {
+            "currencyID": "SAR",
+            "value": "1.25"
+          },
+          "BaseQuantity": {
+            "unitCode": "KG",
+            "value": " "
+          }
+        },
+        "InvoicedQuantity": {
+          "unitCode": "KG",
+          "value": "8000.000 "
+        },
+        "AllowanceCharge": [
+          {
+            "ChargeIndicator": "false",
+            "BaseAmount": {
+              "currencyID": "SAR",
+              "value": "10000.00"
+            },
+            "MultiplierFactorNumeric": "0.00",
+            "Amount": {
+              "currencyID": "SAR",
+              "value": "0.00"
+            },
+            "AllowanceChargeReason": {
+              "ar": "خصم",
+              "en": "Discount"
+            },
+            "AllowanceChargeReasonCode": null
+          }
+        ],
+        "LineExtensionAmount": {
+          "currencyID": "SAR",
+          "value": "10000.00"
+        },
+        "TaxTotal": {
+          "TaxAmount": {
+            "currencyID": "SAR",
+            "value": "0"
+          },
+          "RoundingAmount": {
+            "currencyID": "SAR",
+            "value": "10000.00"
+          }
+        }
+      }
+    ],
+    "TaxTotal": [
+      {
+        "TaxAmount": {
+          "currencyID": "SAR",
+          "value": "0.00"
+        }
+      },
+      {
+        "TaxSubtotal": [
+          {
+            "TaxableAmount": {
+              "currencyID": "SAR",
+              "value": "26560.00"
+            },
+            "TaxAmount": {
+              "currencyID": "SAR",
+              "value": "0.00"
+            },
+            "TaxCategory": {
+              "ID": "O",
+              "Percent": "0.00",
+              "TaxScheme": {
+                "ID": "VAT"
+              },
+              "TaxExemptionReasonCode": "VATEX-SA-OOS",
+              "TaxExemptionReason": {
+                "en": "Not subject to VAT",
+                "ar": "لا تخضع لضريبة القيمة المضافة"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "LegalMonetaryTotal": {
+      "LineExtensionAmount": {
+        "currencyID": "SAR",
+        "value": "26560.00"
+      },
+      "AllowanceTotalAmount": {
+        "currencyID": "SAR",
+        "value": "0.00"
+      },
+      "TaxExclusiveAmount": {
+        "currencyID": "SAR",
+        "value": "26560.00"
+      },
+      "TaxInclusiveAmount": {
+        "currencyID": "SAR",
+        "value": "26560.00"
+      },
+      "PrepaidAmount": {
+        "currencyID": "SAR",
+        "value": "0.00"
+      },
+      "PayableAmount": {
+        "currencyID": "SAR",
+        "value": "26560.00"
+      }
+    },
+    "PaymentMeans": [
+      {
+        "PaymentMeansCode": "10",
+        "InstructionNote": {
+          "en": "10",
+          "ar": ""
+        },
+        "PayeeFinancialAccount": {
+          "PaymentNote": {
+            "en": "",
+            "ar": ""
+          }
+        }
+      }
+    ],
+    "Note": {
+      "en": "This is a computer generated invoice.",
+      "ar": null
+    }
+  }
+}

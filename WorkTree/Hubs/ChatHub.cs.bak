@@ -1,0 +1,335 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Web;
+using System.Web.Security;
+using Microsoft.AspNet.SignalR;
+
+namespace WorkTree.Hubs
+{
+    public class ChatHub : Hub
+    {
+        private static string connectionString = ConfigurationManager.ConnectionStrings["MyDbConnection"].ConnectionString;
+        
+        // Store user connections
+        private static readonly ConcurrentDictionary<string, HashSet<string>> UserConnections = 
+            new ConcurrentDictionary<string, HashSet<string>>();
+
+        public override Task OnConnected()
+        {
+            string userCode = GetUserCode();
+            if (!string.IsNullOrEmpty(userCode))
+            {
+                // Add connection to user's connection list
+                UserConnections.AddOrUpdate(userCode, 
+                    new HashSet<string> { Context.ConnectionId },
+                    (key, connections) => 
+                    {
+                        lock (connections)
+                        {
+                            connections.Add(Context.ConnectionId);
+                            return connections;
+                        }
+                    });
+
+                // Update online status in database
+                UpdateOnlineStatus(userCode, true);
+
+                // Notify other users that this user is online
+                Clients.Others.UserOnline(userCode);
+            }
+
+            return base.OnConnected();
+        }
+
+        public override Task OnDisconnected(bool stopCalled)
+        {
+            string userCode = GetUserCode();
+            if (!string.IsNullOrEmpty(userCode))
+            {
+                // Remove connection from user's connection list
+                UserConnections.AddOrUpdate(userCode,
+                    new HashSet<string>(),
+                    (key, connections) =>
+                    {
+                        lock (connections)
+                        {
+                            connections.Remove(Context.ConnectionId);
+                            return connections;
+                        }
+                    });
+
+                // If user has no more connections, mark as offline
+                if (UserConnections.TryGetValue(userCode, out var connections) && connections.Count == 0)
+                {
+                    UpdateOnlineStatus(userCode, false);
+                    Clients.Others.UserOffline(userCode);
+                }
+            }
+
+            return base.OnDisconnected(stopCalled);
+        }
+
+        public async Task JoinConversation(string conversationId)
+        {
+            await Groups.Add(Context.ConnectionId, $"conversation_{conversationId}");
+        }
+
+        public async Task LeaveConversation(string conversationId)
+        {
+            await Groups.Remove(Context.ConnectionId, $"conversation_{conversationId}");
+        }
+
+        public async Task SendMessage(int conversationId, string messageText, int messageType = 1, int? replyToMessageId = null)
+        {
+            string userCode = GetUserCode();
+            string userName = GetUserName();
+
+            if (string.IsNullOrEmpty(userCode) || string.IsNullOrWhiteSpace(messageText))
+            {
+                return;
+            }
+
+            try
+            {
+                int messageId = 0;
+                DateTime sentDate = DateTime.Now;
+
+                // Save message to database
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    using (SqlCommand cmd = new SqlCommand("sp_SendChatMessage", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@ConversationID", conversationId);
+                        cmd.Parameters.AddWithValue("@SenderCode", userCode);
+                        cmd.Parameters.AddWithValue("@MessageText", messageText);
+                        cmd.Parameters.AddWithValue("@MessageType", messageType);
+                        cmd.Parameters.AddWithValue("@ReplyToMessageID", replyToMessageId ?? (object)DBNull.Value);
+
+                        conn.Open();
+                        messageId = Convert.ToInt32(cmd.ExecuteScalar());
+                    }
+                }
+
+                // Create message object
+                var message = new
+                {
+                    messageId = messageId,
+                    conversationId = conversationId,
+                    senderCode = userCode,
+                    senderName = userName,
+                    messageText = messageText,
+                    messageType = messageType,
+                    sentDate = sentDate,
+                    replyToMessageId = replyToMessageId
+                };
+
+                // Send to all participants in the conversation
+                Clients.Group($"conversation_{conversationId}").ReceiveMessage(message);
+
+                // Send notification to offline users or users not in the conversation
+                await NotifyConversationParticipants(conversationId, userCode, messageText);
+            }
+            catch (Exception ex)
+            {
+                Clients.Caller.Error($"Failed to send message: {ex.Message}");
+            }
+        }
+
+        public async Task MarkMessagesAsRead(int conversationId)
+        {
+            string userCode = GetUserCode();
+            if (string.IsNullOrEmpty(userCode))
+            {
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    using (SqlCommand cmd = new SqlCommand("sp_MarkMessagesAsRead", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@ConversationID", conversationId);
+                        cmd.Parameters.AddWithValue("@UserCode", userCode);
+
+                        conn.Open();
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+
+                // Notify other participants that messages have been read
+                Clients.OthersInGroup($"conversation_{conversationId}").MessagesRead(conversationId, userCode);
+            }
+            catch (Exception ex)
+            {
+                Clients.Caller.Error($"Failed to mark messages as read: {ex.Message}");
+            }
+        }
+
+        public void StartTyping(int conversationId)
+        {
+            string userCode = GetUserCode();
+            string userName = GetUserName();
+
+            if (!string.IsNullOrEmpty(userCode))
+            {
+                Clients.OthersInGroup($"conversation_{conversationId}").UserTyping(conversationId, userCode, userName);
+            }
+        }
+
+        public void StopTyping(int conversationId)
+        {
+            string userCode = GetUserCode();
+
+            if (!string.IsNullOrEmpty(userCode))
+            {
+                Clients.OthersInGroup($"conversation_{conversationId}").UserStoppedTyping(conversationId, userCode);
+            }
+        }
+
+        private string GetUserCode()
+        {
+            if (Context.User?.Identity?.IsAuthenticated == true)
+            {
+                try
+                {
+                    FormsAuthenticationTicket ticket = ((FormsIdentity)Context.User.Identity).Ticket;
+                    string[] userData = ticket.UserData.Split('|');
+                    return userData[0]; // EmployeeID
+                }
+                catch
+                {
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        private string GetUserName()
+        {
+            if (Context.User?.Identity?.IsAuthenticated == true)
+            {
+                try
+                {
+                    FormsAuthenticationTicket ticket = ((FormsIdentity)Context.User.Identity).Ticket;
+                    string[] userData = ticket.UserData.Split('|');
+                    return userData[1]; // EmployeeName
+                }
+                catch
+                {
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        private void UpdateOnlineStatus(string userCode, bool isOnline)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    string sql = @"
+                        MERGE tbl_ChatOnlineUsers AS target
+                        USING (SELECT @UserCode as UserCode) AS source
+                        ON target.UserCode = source.UserCode
+                        WHEN MATCHED THEN
+                            UPDATE SET IsOnline = @IsOnline, LastSeenDate = GETDATE(), ConnectionId = @ConnectionId
+                        WHEN NOT MATCHED THEN
+                            INSERT (UserCode, IsOnline, LastSeenDate, ConnectionId)
+                            VALUES (@UserCode, @IsOnline, GETDATE(), @ConnectionId);";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@UserCode", userCode);
+                        cmd.Parameters.AddWithValue("@IsOnline", isOnline);
+                        cmd.Parameters.AddWithValue("@ConnectionId", isOnline ? Context.ConnectionId : (object)DBNull.Value);
+
+                        conn.Open();
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error updating online status: {ex.Message}");
+            }
+        }
+
+        private async Task NotifyConversationParticipants(int conversationId, string senderCode, string messageText)
+        {
+            try
+            {
+                List<string> participants = new List<string>();
+
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    string sql = @"
+                        SELECT p.UserCode, e.EmployeeName
+                        FROM tbl_ChatParticipants p
+                        INNER JOIN tbl_Employees e ON p.UserCode = e.EmployeeID
+                        WHERE p.ConversationID = @ConversationID 
+                        AND p.UserCode != @SenderCode 
+                        AND p.IsActive = 1";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@ConversationID", conversationId);
+                        cmd.Parameters.AddWithValue("@SenderCode", senderCode);
+
+                        conn.Open();
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                participants.Add(reader["UserCode"].ToString());
+                            }
+                        }
+                    }
+                }
+
+                // Send notifications to each participant
+                foreach (string participantCode in participants)
+                {
+                    if (UserConnections.TryGetValue(participantCode, out var connections) && connections.Count > 0)
+                    {
+                        // User is online, send real-time notification
+                        foreach (string connectionId in connections.ToList())
+                        {
+                            Clients.Client(connectionId).ReceiveNotification(new
+                            {
+                                conversationId = conversationId,
+                                senderCode = senderCode,
+                                senderName = GetUserName(),
+                                messagePreview = messageText.Length > 50 ? messageText.Substring(0, 50) + "..." : messageText,
+                                timestamp = DateTime.Now
+                            });
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error notifying participants: {ex.Message}");
+            }
+        }
+
+        public static List<string> GetOnlineUsers()
+        {
+            return UserConnections.Keys.ToList();
+        }
+
+        public static bool IsUserOnline(string userCode)
+        {
+            return UserConnections.TryGetValue(userCode, out var connections) && connections.Count > 0;
+        }
+    }
+}

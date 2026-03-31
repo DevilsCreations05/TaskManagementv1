@@ -1,0 +1,314 @@
+﻿{
+  "CustomFields": null,
+  "DeviceId": "eeb66cc1-a38a-4fa3-9317-7c0438c79ad4",
+  "EInvoice": {
+    "AccountingCustomerParty": {
+      "Party": {
+        "PartyIdentification": {
+          "ID": {
+            "schemeID": "CRN",
+            "value": "",
+            "ar": "",
+            "en": ""
+          }
+        },
+        "PartyLegalEntity": {
+          "RegistrationName": {
+            "ar": "النخالة",
+            "en": "NAKHALA"
+          }
+        },
+        "PartyTaxScheme": {
+          "CompanyID": "",
+          "TaxScheme": { "ID": "VAT" }
+        },
+        "PostalAddress": {
+          "AdditionalStreetName": {
+            "ar": "",
+            "en": "BURAIDA "
+          },
+          "BuildingNumber": {
+            "ar": "3709",
+            "en": "3709"
+          },
+          "CityName": {
+            "ar": "شركة ميد التجارية",
+            "en": "Bureidah"
+          },
+          "CitySubdivisionName": {
+            "ar": "",
+            "en": "Bureidah"
+          },
+          "Country": { "IdentificationCode": "SA" },
+          "CountrySubentity": {
+            "ar": "",
+            "en": ""
+          },
+          "PlotIdentification": {
+            "ar": "1004",
+            "en": "1004"
+          },
+          "PostalZone": "12345",
+          "StreetName": {
+            "ar": "",
+            "en": "BURAIDA "
+          },
+          "Address_COuntrySubdivisionName": {
+            "ar": "",
+            "en": ""
+          },
+          "Street_District": {
+            "ar": "",
+            "en": ""
+          }
+        }
+      }
+    },
+    "AccountingSupplierParty": {
+      "Party": {
+        "PartyIdentification": {
+          "ID": {
+            "schemeID": "CRN",
+            "value": "8008008008",
+            "ar": "",
+            "en": ""
+          }
+        },
+        "PartyLegalEntity": {
+          "RegistrationName": {
+            "ar": "",
+            "en": "Arla Foods.LTD"
+          }
+        },
+        "PartyTaxScheme": {
+          "CompanyID": "300054494200003",
+          "TaxScheme": { "ID": "VAT" }
+        },
+        "PostalAddress": {
+          "AdditionalStreetName": {
+            "ar": "",
+            "en": ""
+          },
+          "BuildingNumber": {
+            "ar": "7702",
+            "en": "7702"
+          },
+          "CityName": {
+            "ar": "الرياض",
+            "en": "Riyadh"
+          },
+          "CitySubdivisionName": {
+            "ar": "حي الملقا",
+            "en": "Al Malqa Dist."
+          },
+          "Country": { "IdentificationCode": "SA" },
+          "CountrySubentity": {
+            "ar": "الرياض",
+            "en": "Riyadh Region"
+          },
+          "PlotIdentification": {
+            "ar": "4204",
+            "en": "4204"
+          },
+          "PostalZone": "13524",
+          "StreetName": {
+            "ar": "طريق الملك فھد",
+            "en": "King Fahad Rd"
+          },
+          "Address_COuntrySubdivisionName": null,
+          "Street_District": null
+        }
+      }
+    },
+    "AllowanceCharge": null,
+    "BillingReference": [
+      {
+        "InvoiceDocumentReference": {
+          "ID": {
+            "schemeID": "",
+            "value": "",
+            "ar": "",
+            "en": ""
+          }
+        }
+      }
+    ],
+    "ContractDocumentReference": null,
+    "Delivery": [
+      {
+        "ActualDeliveryDate": "2024-09-21",
+        "LatestDeliveryDate": ""
+      }
+    ],
+    "DocumentCurrencyCode": "SAR",
+    "ID": {
+      "schemeID": "",
+      "value": "",
+      "ar": "",
+      "en": "R181319000290"
+    },
+    "InvoiceLine": [
+      {
+        "AllowanceCharge": null,
+        "ID": 1,
+        "InvoicedQuantity": {
+          "unitCode": "case",
+          "value": 1.0
+        },
+        "Item": {
+          "BuyersItemIdentification": {
+            "ID": {
+              "schemeID": "",
+              "value": "",
+              "ar": "",
+              "en": ""
+            }
+          },
+          "ClassifiedTaxCategory": {
+            "ID": "O",
+            "Percent": "0.00",
+            "TaxScheme": { "ID": "VAT" }
+          },
+          "Name": {
+            "ar": " بوك كريمة طبخ  عبوة 10×1 لتر",
+            "en": "PUCK 10x1L Cooking Cream MENA"
+          },
+          "SellersItemIdentification": {
+            "ID": {
+              "schemeID": "",
+              "value": "",
+              "ar": "",
+              "en": "607050"
+            }
+          },
+          "StandardItemIdentification": {
+            "ID": {
+              "schemeID": "",
+              "value": "",
+              "ar": "",
+              "en": ""
+            }
+          }
+        },
+        "LineExtensionAmount": {
+          "currencyID": "SAR",
+          "value": 66.33
+        },
+        "Price": {
+          "AllowanceCharge": null,
+          "BaseQuantity": {
+            "unitCode": "case",
+            "value": 1.0
+          },
+          "PriceAmount": {
+            "currencyID": "SAR",
+            "value": 66.33
+          }
+        },
+        "TaxTotal": {
+          "RoundingAmount": {
+            "currencyID": "SAR",
+            "value": 0.00
+          },
+          "TaxAmount": {
+            "currencyID": "SAR",
+            "value": 0.00
+          },
+          "TaxSubtotal": null
+        }
+      }
+    ],
+    "InvoiceTypeCode": {
+      "name": "0100000",
+      "value": "388"
+    },
+    "IssueDate": "2024-09-21",
+    "IssueTime": "10:45:31",
+    "LegalMonetaryTotal": {
+      "AllowanceTotalAmount": {
+        "currencyID": "SAR",
+        "value": 0.0
+      },
+      "LineExtensionAmount": {
+        "currencyID": "SAR",
+        "value": 66.33
+      },
+      "PayableAmount": {
+        "currencyID": "SAR",
+        "value": 76.28
+      },
+      "PrepaidAmount": {
+        "currencyID": "SAR",
+        "value": 0.0
+      },
+      "TaxExclusiveAmount": {
+        "currencyID": "SAR",
+        "value": 66.33
+      },
+      "TaxInclusiveAmount": {
+        "currencyID": "SAR",
+        "value": 76.28
+      }
+    },
+    "Note": {
+      "ar": "",
+      "en": "This is a computer generated invoice"
+    },
+    "OrderReference": {
+      "ID": {
+        "schemeID": "",
+        "value": "",
+        "ar": "",
+        "en": "1119660222258"
+      }
+    },
+    "PaymentMeans": [
+      {
+        "InstructionNote": {
+          "ar": "Sell Out",
+          "en": "Sell Out"
+        },
+        "PayeeFinancialAccount": {
+          "PaymentNote": {
+            "ar": "",
+            "en": ""
+          }
+        },
+        "PaymentMeansCode": "30"
+      }
+    ],
+    "ProfileID": "10122759",
+    "TaxCurrencyCode": "SAR",
+    "TaxTotal": [
+      {
+        "RoundingAmount": null,
+        "TaxAmount": {
+          "currencyID": "SAR",
+          "value": 0.00
+        },
+        "TaxSubtotal": [
+          {
+            "TaxAmount": {
+              "currencyID": "SAR",
+              "value": 0.00
+            },
+            "TaxCategory": {
+              "ID": "O",
+              "Percent": "0.00",
+              "TaxScheme": { "ID": "VAT" }
+            },
+            "TaxableAmount": {
+              "currencyID": "SAR",
+              "value": 66.33
+            },
+            "TaxExemptionReasonCode": "VATEX-SA-OOS",
+            "TaxExemptionReason": {
+              "ar": "لا تخضع لضريبة القيمة المضافة",
+              "en": "Not subject to VAT"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

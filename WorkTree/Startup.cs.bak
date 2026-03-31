@@ -1,0 +1,22 @@
+using System;
+using Microsoft.AspNet.SignalR;
+using Microsoft.Owin;
+using Owin;
+
+[assembly: OwinStartupAttribute(typeof(WorkTree.Startup))]
+
+namespace WorkTree
+{
+    public class Startup
+    {
+        public void Configuration(IAppBuilder app)
+        {
+            // Configure SignalR
+            var hubConfiguration = new HubConfiguration();
+            hubConfiguration.EnableDetailedErrors = true;
+            
+            // Map SignalR hubs
+            app.MapSignalR("/signalr", hubConfiguration);
+        }
+    }
+}

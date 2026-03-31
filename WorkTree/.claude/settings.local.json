@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(msbuild:*)",
+      "Bash(dotnet build)",
+      "Bash(rg:*)",
+      "Bash(dotnet build:*)",
+      "Bash(find:*)",
+      "Bash(mv:*)",
+      "Bash(grep:*)",
+      "Bash(csc:*)",
+      "Bash(sed:*)",
+      "Bash(rm:*)"
+    ],
+    "deny": []
+  }
+}

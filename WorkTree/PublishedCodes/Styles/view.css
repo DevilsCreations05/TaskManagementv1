@@ -1,0 +1,966 @@
+/* Comic Book View Styles - Black & White Theme */
+
+::selection {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.wrapper {
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.child-tab {
+    width: 90%;
+    margin: 0 auto;
+    margin-top: 5px;
+}
+
+.wrapper .parent-tab,
+.wrapper .child-tab {
+    margin-bottom: 8px;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0 #000;
+}
+
+.wrapper .parent-tab label,
+.wrapper .child-tab label {
+    background: #000;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    z-index: 99;
+    transition: all 0.1s ease;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.wrapper .parent-tab label:hover {
+    background: #333;
+}
+
+.parent-tab input:checked ~ label,
+.child-tab input:checked ~ label {
+    background: #333;
+}
+
+.wrapper label span {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.wrapper .child-tab label span {
+    font-size: 17px;
+}
+
+.parent-tab label .icon,
+.parent-tab label .icon2 {
+    position: relative;
+    height: 30px;
+    width: 30px;
+    font-size: 15px;
+    color: #000;
+    display: block;
+    background: #fff;
+    border: 2px solid #000;
+}
+
+.wrapper .child-tab label .icon,
+.parent-tab label .icon2 {
+    height: 27px;
+    width: 27px;
+}
+
+.parent-tab label .icon i,
+.parent-tab label .icon2 i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.parent-tab input:checked ~ label .icon i:before,
+.child-tab input:checked ~ label .icon i:before {
+    content: "\f068";
+}
+
+.wrapper .parent-tab .content,
+.wrapper .child-tab .sub-content {
+    max-height: 0px;
+    overflow: hidden;
+    background: #fff;
+    border-top: 2px solid #000;
+    transition: all 0.4s ease;
+}
+
+.parent-tab input:checked ~ .content,
+.child-tab input:checked ~ .sub-content {
+    max-height: 50vh;
+    overflow: auto;
+}
+
+.tab-3 input:checked ~ .content {
+    padding: 15px 20px;
+}
+
+.parent-tab .content p,
+.child-tab .sub-content p {
+    padding: 15px 20px;
+    font-size: 16px;
+    font-family: 'Comic Neue', cursive;
+}
+
+.child-tab .sub-content p {
+    font-size: 15px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    display: none;
+}
+
+.button-section {
+    padding: 10px;
+}
+
+/* Sidebar styling - Comic Style */
+#addTaskSidebar {
+    position: fixed;
+    right: 0;
+    top: 10%;
+    width: 25%;
+    height: 100%;
+    background-color: #fff;
+    border: 4px solid #000;
+    box-shadow: -8px 8px 0 #000;
+    padding: 20px;
+    transition: right 0.3s ease;
+    z-index: 1000;
+    display: none;
+    overflow: auto;
+}
+
+#addTaskSidebar.show {
+    display: block;
+}
+
+#addTaskSidebar h3 {
+    font-size: 24px;
+    color: #000;
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 3px solid #000;
+    padding-bottom: 10px;
+}
+
+#addTaskSidebar label {
+    font-size: 16px;
+    color: #000;
+    margin-bottom: 5px;
+    display: block;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+}
+
+#addTaskSidebar input[type="text"],
+#addTaskSidebar textarea,
+#addTaskSidebar select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 3px solid #000;
+    font-size: 14px;
+    box-sizing: border-box;
+    font-family: 'Comic Neue', cursive;
+    background: #fff;
+}
+
+#addTaskSidebar input[type="text"]:focus,
+#addTaskSidebar textarea:focus,
+#addTaskSidebar select:focus {
+    outline: none;
+    box-shadow: 4px 4px 0 #000;
+    transform: translate(-2px, -2px);
+}
+
+#addTaskSidebar .btn {
+    width: 48%;
+    margin: 5px 1%;
+    font-size: 16px;
+    border: 3px solid #000;
+    background: #fff;
+    color: #000;
+    box-shadow: 3px 3px 0 #000;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.1s ease;
+}
+
+#addTaskSidebar .btn:hover {
+    background: #000;
+    color: #fff;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #000;
+}
+
+#closeSidebar {
+    background-color: #fff;
+    color: #000;
+    border: 3px solid #000;
+}
+
+#addTaskSidebar button[type="submit"] {
+    background-color: #000;
+    color: #fff;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+    #addTaskSidebar {
+        width: 100%;
+        height: 100%;
+        right: 0;
+        top: 0;
+        padding: 20px;
+        border-radius: 0;
+        animation: 0.5s slideDown linear;
+        overflow: auto;
+    }
+}
+
+@media (min-width: 768px) {
+    #addTaskSidebar {
+        animation: 0.5s slideRight linear;
+    }
+
+    .modal-content {
+        background-color: #fff;
+        padding: 20px;
+        border: 4px solid #000;
+        box-shadow: 8px 8px 0 #000;
+        max-width: 500px;
+        width: 80%;
+        animation: slideIn 0.5s ease;
+        position: relative;
+        top: 30%;
+        left: 30%;
+    }
+}
+
+@keyframes slideRight {
+    from {
+        transform: translateX(60%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(60%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+#uploadedFilesContainer {
+    border: 3px solid #000;
+    padding: 10px;
+    margin-top: 10px;
+    background: #fff;
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border-bottom: 2px solid #000;
+    font-family: 'Comic Neue', cursive;
+}
+
+.file-item:last-child {
+    border-bottom: none;
+}
+
+.cancel-btn {
+    background: #fff;
+    border: 2px solid #000;
+    color: #000;
+    cursor: pointer;
+    padding: 5px 10px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    transition: all 0.1s ease;
+}
+
+.cancel-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* Modal Background - Comic Style */
+#fileUploadModal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 8px 8px;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #000;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#file-upload-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#file-upload-modal {
+    display: block;
+    margin: 10px 0;
+    padding: 15px;
+    border: 3px dashed #000;
+    background-color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: 'Comic Neue', cursive;
+    transition: all 0.1s ease;
+}
+
+#file-upload-modal:hover {
+    background: #f5f5f5;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 #000;
+}
+
+.file-item span {
+    flex-grow: 1;
+    font-size: 14px;
+}
+
+.uploadSpan {
+    background-color: #fff;
+    color: #000;
+    padding: 5px 10px;
+    border: 2px solid #000;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    transition: all 0.1s ease;
+}
+
+.uploadSpan:hover {
+    background-color: #000;
+    color: #fff;
+    cursor: pointer;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #000;
+}
+
+#uploadFilesBtn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #000;
+    color: #fff;
+    border: 3px solid #000;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 4px 4px 0 #333;
+    transition: all 0.1s ease;
+}
+
+#uploadFilesBtn:hover {
+    background-color: #fff;
+    color: #000;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000;
+}
+
+/* Close Button - Comic Style */
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #000;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #000;
+    background: #fff;
+    transition: all 0.1s ease;
+}
+
+.close:hover {
+    background: #000;
+    color: #fff;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 #000;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 100%;
+        max-width: 400px;
+        top: 30%;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    #file-upload-modal {
+        font-size: 14px;
+    }
+
+    #uploadFilesBtn {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    #file-upload-modal {
+        font-size: 12px;
+    }
+
+    #uploadFilesBtn {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+
+    .file-item {
+        font-size: 12px;
+    }
+}
+
+.file-item:hover {
+    background-color: #f5f5f5;
+}
+
+/* Style for the file name */
+.file-name {
+    flex-grow: 1;
+    font-size: 16px;
+    color: #000;
+    font-weight: bold;
+    padding-right: 15px;
+    font-family: 'Comic Neue', cursive;
+}
+
+/* Style for the 'View' button - Comic Style */
+.view-file-btn {
+    background-color: #fff;
+    color: #000;
+    border: 2px solid #000;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    box-shadow: 2px 2px 0 #000;
+    transition: all 0.1s ease;
+}
+
+.view-file-btn:hover {
+    background-color: #000;
+    color: #fff;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #000;
+}
+
+/* Style for the 'Cancel' button - Comic Style */
+.cancel-file-btn {
+    background-color: #fff;
+    border: 2px solid #000;
+    color: #000;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 3px 8px;
+    margin-left: 10px;
+    transition: all 0.1s ease;
+}
+
+.cancel-file-btn:hover {
+    background: #000;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+.fileUploadIcon {
+    width: 18px;
+    height: auto;
+}
+
+#UploadNote {
+    padding: 5px 10px;
+    border: 2px solid #000;
+    transition: 0.2s;
+    font-size: 0.8em;
+    color: #000;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    background: #fff;
+}
+
+#UploadNote:hover {
+    background-color: #000;
+    color: #fff;
+    cursor: help;
+}
+
+#UploadNote:hover + #noticePopup {
+    display: inline-block !important;
+}
+
+.form-floating > .bi-calendar-date + .datepicker_input + label {
+    padding-left: 3.5rem;
+    z-index: 3;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Dropdown Styling - Comic Style */
+.dropdown {
+    position: relative;
+    width: 200px;
+    font-family: 'Comic Neue', cursive;
+    cursor: pointer;
+}
+
+.dropdown-selected {
+    padding: 10px;
+    border: 3px solid #000;
+    background-color: #fff;
+    color: #000;
+    font-weight: bold;
+    transition: all 0.1s ease;
+    text-align: center;
+    box-shadow: 3px 3px 0 #000;
+}
+
+.dropdown-selected:hover {
+    background-color: #000;
+    color: #fff;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #000;
+}
+
+.dropdown-options {
+    position: absolute;
+    width: 100%;
+    background-color: #fff;
+    border: 3px solid #000;
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 3px 3px 0 #000;
+    z-index: 1000;
+    display: none;
+}
+
+.dropdown-options.visible {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.dropdown-options li {
+    padding: 10px;
+    color: #000;
+    background-color: #fff;
+    transition: all 0.1s ease;
+    border-bottom: 2px solid #000;
+    font-family: 'Comic Neue', cursive;
+}
+
+.dropdown-options li:last-child {
+    border-bottom: none;
+}
+
+.dropdown-options li:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+/* Search Box Styles - Comic Style */
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px;
+    border: 3px solid #000;
+    font-family: 'Comic Neue', cursive;
+    font-size: 14px;
+}
+
+.search-box input:focus {
+    outline: none;
+    box-shadow: 3px 3px 0 #000;
+    transform: translate(-2px, -2px);
+}
+
+.search-box button {
+    padding: 10px 18px;
+    background: #fff;
+    color: #000;
+    border: 3px solid #000;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 #000;
+    transition: all 0.1s ease;
+}
+
+.search-box button:hover {
+    background: #000;
+    color: #fff;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #000;
+}
+
+.search-box button:focus {
+    outline: none;
+}
+
+.search-box button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #000;
+}
+
+/* Table Styles - Comic Style */
+.table-container {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0 #000;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+    background-color: #fff;
+    font-family: 'Comic Neue', cursive;
+}
+
+.table-container table th,
+.table-container table td {
+    border: 2px solid #000;
+    padding: 12px 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.table-container table th {
+    background-color: #000;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    font-weight: bold;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.table-container table tr:nth-child(even) {
+    background-color: #f5f5f5;
+}
+
+.table-container table tr:hover {
+    background-color: #e0e0e0;
+}
+
+.table-container table td button {
+    background-color: #fff;
+    border: 2px solid #000;
+    color: #000;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    box-shadow: 2px 2px 0 #000;
+    transition: all 0.1s ease;
+}
+
+.table-container table td button:hover {
+    background: #000;
+    color: #fff;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #000;
+}
+
+@keyframes popup-slide {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.popup-line {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background-color: #000;
+    z-index: 1000;
+}
+
+/* Popup Styling - Comic Speech Bubble */
+.userdetail-popup {
+    position: absolute;
+    width: 300px;
+    background-color: #fff;
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    z-index: 1001;
+    padding: 15px;
+    transform: scale(0);
+    animation: popupShow 0.3s forwards;
+    font-family: 'Comic Neue', cursive;
+}
+
+.userdetail-popup::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 25px;
+    width: 0;
+    height: 0;
+    border: 12px solid transparent;
+    border-top-color: #000;
+    border-bottom: 0;
+}
+
+.userdetail-popup::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 28px;
+    width: 0;
+    height: 0;
+    border: 9px solid transparent;
+    border-top-color: #fff;
+    border-bottom: 0;
+    z-index: 1;
+}
+
+.userdetail-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    color: #000;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.userdetail-popup-body {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #000;
+}
+
+.userdetail-close-popup {
+    background: #fff;
+    border: 2px solid #000;
+    font-size: 16px;
+    cursor: pointer;
+    color: #000;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s ease;
+}
+
+.userdetail-close-popup:hover {
+    background: #000;
+    color: #fff;
+}
+
+@keyframes popupShow {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.filter-icon {
+    cursor: pointer;
+    margin-bottom: 10px;
+    font-size: 24px;
+    z-index: 101;
+    color: #000;
+}
+
+/* Filter Dropdown - Comic Style */
+.filter-dropdown {
+    background: #fff;
+    border: 3px solid #000;
+    padding: 15px;
+    width: 300px;
+    z-index: 1000;
+    box-shadow: 5px 5px 0 #000;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    font-family: 'Comic Neue', cursive;
+}
+
+.filter-dropdown.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.filter-dropdown label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+    color: #000;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.filter-dropdown input,
+.filter-dropdown select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 2px solid #000;
+    background: #fff;
+    color: #000;
+    font-weight: bold;
+    font-family: 'Comic Neue', cursive;
+}
+
+.filter-dropdown input:focus,
+.filter-dropdown select:focus {
+    outline: none;
+    box-shadow: 3px 3px 0 #000;
+    transform: translate(-2px, -2px);
+}
+
+.filter-dropdown .btn {
+    width: 100%;
+    padding: 12px;
+    background: #000;
+    color: #fff;
+    border: 3px solid #000;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 3px 3px 0 #333;
+    transition: all 0.1s ease;
+}
+
+.filter-dropdown .btn:hover {
+    background: #fff;
+    color: #000;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #000;
+}
+
+.hidden {
+    display: none;
+}

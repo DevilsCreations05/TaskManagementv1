@@ -1,0 +1,468 @@
+/* Comic Book Table Styles */
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes scaleDown {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+}
+
+table {
+    font-family: 'Comic Neue', cursive;
+    font-size: 14px;
+    border-spacing: 0;
+    border: 3px solid #000;
+}
+
+tr:nth-child(even) {
+    background-color: #f5f5f5;
+}
+
+tr:hover {
+    background-color: #e0e0e0;
+}
+
+td {
+    padding: 12px;
+    text-align: left;
+    border: 2px solid #000;
+}
+
+.animated-row {
+    animation: scaleUp 0.3s ease;
+}
+
+.pagination-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.pagination-button {
+    display: inline-block;
+    margin: 0 5px;
+    padding: 8px 18px;
+    font-size: 14px;
+    border: 3px solid #000;
+    background-color: #fff;
+    color: #000;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    box-shadow: 3px 3px 0 #000;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.pagination-button:hover {
+    background-color: #000;
+    color: #fff;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #000;
+}
+
+.pagination-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #000;
+}
+
+.pagination-button.active {
+    background-color: #000;
+    color: #fff;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* Skeleton Loader Styles - Comic Style */
+.loading-table {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.loading-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px;
+    background-color: #fff;
+    border: 2px solid #000;
+    box-shadow: 3px 3px 0 #000;
+    animation: pulse 1.2s infinite ease-in-out;
+}
+
+.loading-cell {
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: loadingAnimation 1.5s infinite;
+    border: 1px solid #000;
+}
+
+/* Row Animation */
+.animated-row {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInScaleUp 0.4s forwards ease-in-out;
+}
+
+/* Keyframe Animations */
+@keyframes loadingAnimation {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes fadeInScaleUp {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        background-color: #f0f0f0;
+    }
+    50% {
+        background-color: #fff;
+    }
+    100% {
+        background-color: #f0f0f0;
+    }
+}
+
+/* Wrapper styling - Comic Style */
+.table-wrapper {
+    overflow-x: auto;
+    background-color: #ffffff;
+    border: 4px solid #000;
+    box-shadow: 8px 8px 0 #000;
+    margin: 20px auto;
+    padding: 15px;
+    width: 95%;
+}
+
+/* Main Table - Comic Style */
+.custom-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: 'Comic Neue', cursive;
+    font-size: 14px;
+    color: #000;
+    background-color: #ffffff;
+    border: 3px solid #000;
+}
+
+/* Header Row - Comic Style */
+.table-header {
+    background-color: #000;
+    color: #ffffff;
+    padding: 14px;
+    text-align: left;
+    font-weight: 700;
+    border: 3px solid #000;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Table Row Styling */
+.animated-row {
+    border: 2px solid #000;
+    transition: all 0.1s ease;
+    background-color: #fff;
+}
+
+.animated-row:hover {
+    background-color: #f5f5f5;
+    transform: translateX(4px);
+}
+
+/* Cell Styling */
+.table-cell {
+    padding: 12px 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 200px;
+    background-color: #fff;
+    border: 2px solid #000;
+    font-family: 'Comic Neue', cursive;
+}
+
+.table-cell:last-child {
+    border-right: 2px solid #000;
+}
+
+/* Tooltip - Comic Speech Bubble Style */
+.popup-tooltip {
+    position: absolute;
+    background-color: #fff;
+    color: #000;
+    padding: 10px 15px;
+    font-size: 13px;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    z-index: 999;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    font-family: 'Comic Neue', cursive;
+}
+
+.popup-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 20px;
+    width: 0;
+    height: 0;
+    border: 10px solid transparent;
+    border-top-color: #000;
+    border-bottom: 0;
+}
+
+/* Scrollbar - Comic Style */
+.table-wrapper::-webkit-scrollbar {
+    height: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+    background-color: #fff;
+    border: 2px solid #000;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background-color: #000;
+}
+
+.action-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+    border: 3px solid #000;
+    color: #000;
+    background: #fff;
+    cursor: pointer;
+    margin-right: 5px;
+    transition: all 0.1s ease;
+    box-shadow: 3px 3px 0 #000;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.action-btn:hover {
+    background: #000;
+    color: #fff;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #000;
+}
+
+.action-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #000;
+}
+
+.loader-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    width: 100%;
+}
+
+.loader {
+    display: flex;
+    justify-content: space-between;
+    width: 80px;
+}
+
+.loader span {
+    width: 14px;
+    height: 14px;
+    background-color: #000;
+    border: 2px solid #000;
+    animation: jump 1.2s infinite ease-in-out;
+}
+
+.loader span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.loader span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loader span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.loader span:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+.loader span:nth-child(5) {
+    animation-delay: 0.8s;
+}
+
+@keyframes jump {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Table Loader styling - Comic Style */
+.table-loader {
+    text-align: center;
+    font-size: 18px;
+    color: #000;
+    padding: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.table-loader span {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin: 0 5px;
+    background-color: #000;
+    animation: bounce 0.6s infinite alternate ease-in-out;
+}
+
+.table-loader span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.table-loader span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-15px);
+        opacity: 0.5;
+    }
+}
+
+/* Fancy Loader - Comic Style */
+.fancy-loader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(4px);
+    background-color: rgba(255, 255, 255, 0.8);
+    /* Halftone pattern */
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 8px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    border: 3px solid #000;
+    font-family: 'Comic Neue', cursive;
+}
+
+.fancy-loader .dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.fancy-loader .dots div {
+    width: 14px;
+    height: 14px;
+    background-color: #000;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.fancy-loader .dots div:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.fancy-loader .dots div:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+.fancy-loader .dots div:nth-child(3) {
+    animation-delay: 0;
+}
+
+.fancy-loader .loader-text {
+    font-size: 14px;
+    color: #000;
+    font-weight: 700;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.table-container-wrapper {
+    max-width: 90%;
+    margin: auto;
+    margin-top: 20px;
+    background: #ffffff;
+    border: 4px solid #000;
+    padding: 20px 30px;
+    box-shadow: 8px 8px 0 #000;
+    /* Visible by default */
+    transform: scaleY(1);
+    opacity: 1;
+}
+
+.table-container-wrapper.animated {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.table-container-wrapper.animated.show {
+    transform: scaleY(1);
+    opacity: 1;
+}
